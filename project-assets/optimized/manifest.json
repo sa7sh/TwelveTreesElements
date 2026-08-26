@@ -1,0 +1,137 @@
+[
+  {
+    "id": "hero-opening",
+    "source": "4.png",
+    "output": "hero-opening.webp",
+    "note": "Signature hero — open-plan living & dining with sculptural pillars",
+    "original": {
+      "width": 3600,
+      "height": 2025
+    },
+    "optimized": {
+      "width": 2400,
+      "height": 1350,
+      "bytes": 703878
+    }
+  },
+  {
+    "id": "signature-continuation",
+    "source": "1.png",
+    "output": "signature-continuation.webp",
+    "note": "Signature continuation — dining nook with lattice and botanical panels",
+    "original": {
+      "width": 3200,
+      "height": 1800
+    },
+    "optimized": {
+      "width": 2000,
+      "height": 1125,
+      "bytes": 89148
+    }
+  },
+  {
+    "id": "residential",
+    "source": "WhatsApp Image 2024-07-21 at 2.06.08 AM (2).jpeg",
+    "output": "residential.webp",
+    "note": "Residential chapter — bedroom with fluted walls and custom desk",
+    "original": {
+      "width": 4032,
+      "height": 3024
+    },
+    "optimized": {
+      "width": 2000,
+      "height": 1500,
+      "bytes": 270998
+    }
+  },
+  {
+    "id": "commercial",
+    "source": "IMG_5353.JPG",
+    "output": "commercial.webp",
+    "note": "Commercial chapter — boutique reception with green sofa",
+    "original": {
+      "width": 4032,
+      "height": 3024
+    },
+    "optimized": {
+      "width": 2000,
+      "height": 2667,
+      "bytes": 496320
+    }
+  },
+  {
+    "id": "materials",
+    "source": "WhatsApp Image 2024-08-10 at 10.31.52 PM (2).jpeg",
+    "output": "materials.webp",
+    "note": "Philosophy / materials — cane-panel wardrobe craft detail",
+    "original": {
+      "width": 3072,
+      "height": 4096
+    },
+    "optimized": {
+      "width": 1600,
+      "height": 2133,
+      "bytes": 679236
+    }
+  },
+  {
+    "id": "craft",
+    "source": "07 (1).png",
+    "output": "craft.webp",
+    "note": "Craft section — fluted media wall and illuminated display cabinet",
+    "original": {
+      "width": 1536,
+      "height": 1024
+    },
+    "optimized": {
+      "width": 1536,
+      "height": 1024,
+      "bytes": 69754
+    }
+  },
+  {
+    "id": "work-signature",
+    "source": "2.png",
+    "output": "work-signature.webp",
+    "note": "Work index plate A — calm living room with fluted wall",
+    "original": {
+      "width": 3200,
+      "height": 1800
+    },
+    "optimized": {
+      "width": 1800,
+      "height": 1013,
+      "bytes": 72358
+    }
+  },
+  {
+    "id": "work-commercial",
+    "source": "IMG_5343.JPG",
+    "output": "work-commercial.webp",
+    "note": "Work index plate B — commercial suite with glass partitions",
+    "original": {
+      "width": 4032,
+      "height": 3024
+    },
+    "optimized": {
+      "width": 1800,
+      "height": 1350,
+      "bytes": 234534
+    }
+  },
+  {
+    "id": "work-residential",
+    "source": "WhatsApp Image 2024-06-19 at 1.43.22 PM.jpeg",
+    "output": "work-residential.webp",
+    "note": "Work index plate C — bedroom with city outlook",
+    "original": {
+      "width": 2560,
+      "height": 1440
+    },
+    "optimized": {
+      "width": 1800,
+      "height": 1013,
+      "bytes": 179856
+    }
+  }
+]
