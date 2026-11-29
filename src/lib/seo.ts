@@ -1,0 +1,410 @@
+import { SITE } from '../constants/site'
+import {
+  BLOG_PATH,
+  articlePath,
+  articles,
+  getArticle,
+  readingTime,
+  wordCount,
+  type Article,
+} from '../data/blog'
+import { imageSrc, ogImagePath } from '../data/blog/images'
+
+/**
+ * Route-level SEO: one function (`getRouteSeo`) describes every route's head.
+ * The prerender step serialises it into static HTML (`renderHeadTags`) and the
+ * client re-applies it on navigation (`applySeo`), so both always agree.
+ */
+
+const DEFAULT_SITE_URL = 'https://twelvetreeselements.com'
+
+/** Canonical production origin. Never a preview / *.vercel.app URL. */
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+
+const deployEnv = import.meta.env.VITE_DEPLOY_ENV ?? ''
+
+/** Preview / development builds (and explicit opt-out) are never indexable. */
+export const ALLOW_INDEXING =
+  import.meta.env.VITE_NOINDEX !== 'true' &&
+  deployEnv !== 'preview' &&
+  deployEnv !== 'development'
+
+const SITE_NAME = SITE.name
+const LOGO_PATH = '/images/brand/twelve-trees-elements-logo.png'
+const DEFAULT_OG = {
+  path: '/images/blog/apartment-marble-living-cover-og.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Living room with a marble TV wall and walnut panelling by Twelve Trees Elements',
+}
+
+export const BLOG_NAME = 'The Twelve Trees Journal'
+export const BLOG_DESCRIPTION =
+  'Interior design ideas and advice on luxury apartments, villas, space-saving 2 BHK homes and turnkey interiors in Mumbai and Navi Mumbai.'
+
+export function absoluteUrl(path: string) {
+  if (/^https?:\/\//.test(path)) return path
+  return `${SITE_URL}${path === '/' ? '/' : path}`
+}
+
+type JsonLd = Record<string, unknown>
+
+export type SeoData = {
+  title: string
+  description: string
+  /** Path of the canonical URL; omitted for non-indexable pages. */
+  canonicalPath?: string
+  noindex?: boolean
+  type: 'website' | 'article'
+  image: { path: string; width: number; height: number; alt: string }
+  article?: { publishedTime: string; modifiedTime: string; section: string }
+  jsonLd?: JsonLd
+}
+
+const ORG_ID = `${SITE_URL}/#organization`
+const WEBSITE_ID = `${SITE_URL}/#website`
+const BLOG_ID = `${SITE_URL}${BLOG_PATH}#blog`
+
+function organizationNode(): JsonLd {
+  return {
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: SITE.name,
+    legalName: SITE.legalName,
+    url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: absoluteUrl(LOGO_PATH), width: 1600, height: 1062 },
+    email: SITE.email,
+    telephone: `+91-${SITE.phone}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe',
+      addressLocality: 'Vashi, Navi Mumbai',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+    sameAs: ['https://www.instagram.com/twelvetreeselements/'],
+  }
+}
+
+function websiteNode(): JsonLd {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: `${SITE_URL}/`,
+    name: SITE_NAME,
+    inLanguage: 'en-IN',
+    publisher: { '@id': ORG_ID },
+  }
+}
+
+function breadcrumbNode(items: { name: string; path: string }[]): JsonLd {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  }
+}
+
+function graph(...nodes: JsonLd[]): JsonLd {
+  return { '@context': 'https://schema.org', '@graph': nodes }
+}
+
+function articleImages(article: Article) {
+  return [absoluteUrl(ogImagePath(article.coverImage)), absoluteUrl(imageSrc(article.coverImage))]
+}
+
+function blogPostingNode(article: Article): JsonLd {
+  const url = absoluteUrl(articlePath(article))
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: article.title,
+    description: article.seoDescription,
+    image: articleImages(article),
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    author: article.author
+      ? article.author.type === 'Organization'
+        ? { '@type': 'Organization', '@id': ORG_ID, name: article.author.name, url: `${SITE_URL}/` }
+        : { '@type': 'Person', name: article.author.name }
+      : { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    isPartOf: { '@id': BLOG_ID },
+    articleSection: article.category,
+    keywords: article.keywords.join(', '),
+    wordCount: wordCount(article),
+    timeRequired: `PT${readingTime(article)}M`,
+    inLanguage: 'en-IN',
+  }
+}
+
+const HOME_SEO: SeoData = {
+  title: `${SITE_NAME} | Luxury Interiors, Mumbai & Navi Mumbai`,
+  description:
+    'Luxury residential and commercial interiors in Mumbai and Navi Mumbai, composed through honest materials, thoughtful detail and exacting craft.',
+  canonicalPath: '/',
+  type: 'website',
+  image: DEFAULT_OG,
+  jsonLd: graph(organizationNode(), websiteNode()),
+}
+
+const WORK_SEO: SeoData = {
+  title: `Selected Interiors | ${SITE_NAME}`,
+  description:
+    'Selected residential and commercial interiors by Twelve Trees Elements in Mumbai and Navi Mumbai, rooms composed with quiet precision.',
+  canonicalPath: '/work',
+  type: 'website',
+  image: DEFAULT_OG,
+  jsonLd: graph(
+    organizationNode(),
+    websiteNode(),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Work', path: '/work' },
+    ]),
+  ),
+}
+
+function blogSeo(): SeoData {
+  return {
+    title: `Interior Design Journal | ${SITE_NAME}`,
+    description: BLOG_DESCRIPTION,
+    canonicalPath: BLOG_PATH,
+    type: 'website',
+    image: DEFAULT_OG,
+    jsonLd: graph(
+      organizationNode(),
+      websiteNode(),
+      {
+        '@type': 'Blog',
+        '@id': BLOG_ID,
+        url: absoluteUrl(BLOG_PATH),
+        name: BLOG_NAME,
+        description: BLOG_DESCRIPTION,
+        inLanguage: 'en-IN',
+        publisher: { '@id': ORG_ID },
+        isPartOf: { '@id': WEBSITE_ID },
+        blogPost: articles.map((a) => ({
+          '@type': 'BlogPosting',
+          '@id': `${absoluteUrl(articlePath(a))}#article`,
+          headline: a.title,
+          url: absoluteUrl(articlePath(a)),
+          datePublished: a.publishedAt,
+          dateModified: a.updatedAt,
+          image: absoluteUrl(ogImagePath(a.coverImage)),
+        })),
+      },
+      breadcrumbNode([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: BLOG_PATH },
+      ]),
+    ),
+  }
+}
+
+/** Append the brand only while the title stays within typical SERP width. */
+function withBrand(title: string) {
+  const full = `${title} | ${SITE_NAME}`
+  return full.length <= 65 ? full : title
+}
+
+function articleSeo(article: Article): SeoData {
+  const og = article.coverImage.og
+  return {
+    title: withBrand(article.seoTitle),
+    description: article.seoDescription,
+    canonicalPath: articlePath(article),
+    type: 'article',
+    image: {
+      path: ogImagePath(article.coverImage),
+      width: og ? 1200 : article.coverImage.width,
+      height: og ? 630 : article.coverImage.height,
+      alt: article.coverImage.alt,
+    },
+    article: {
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      section: article.category,
+    },
+    jsonLd: graph(
+      organizationNode(),
+      websiteNode(),
+      blogPostingNode(article),
+      breadcrumbNode([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: BLOG_PATH },
+        { name: article.title, path: articlePath(article) },
+      ]),
+    ),
+  }
+}
+
+export const NOT_FOUND_SEO: SeoData = {
+  title: `Page not found | ${SITE_NAME}`,
+  description: 'The page you were looking for could not be found.',
+  noindex: true,
+  type: 'website',
+  image: DEFAULT_OG,
+}
+
+export function normalizePath(pathname: string) {
+  const p = pathname.split(/[?#]/)[0] || '/'
+  return p.length > 1 ? p.replace(/\/+$/, '') : '/'
+}
+
+export function getRouteSeo(pathname: string): SeoData {
+  const path = normalizePath(pathname)
+  if (path === '/') return HOME_SEO
+  if (path === '/work') return WORK_SEO
+  if (path === BLOG_PATH) return blogSeo()
+  if (path.startsWith(`${BLOG_PATH}/`)) {
+    const article = getArticle(path.slice(BLOG_PATH.length + 1))
+    return article ? articleSeo(article) : NOT_FOUND_SEO
+  }
+  return NOT_FOUND_SEO
+}
+
+/* ------------------------------------------------------------------ */
+/* Head tag model shared by the prerenderer (string) and client (DOM)  */
+/* ------------------------------------------------------------------ */
+
+type HeadTag =
+  | { tag: 'meta'; attrs: Record<string, string> }
+  | { tag: 'link'; attrs: Record<string, string> }
+  | { tag: 'script'; attrs: Record<string, string>; content: string }
+
+function headTags(seo: SeoData): HeadTag[] {
+  const indexable = ALLOW_INDEXING && !seo.noindex
+  const canonical = seo.canonicalPath ? absoluteUrl(seo.canonicalPath) : undefined
+  const image = absoluteUrl(seo.image.path)
+  const meta = (key: 'name' | 'property', k: string, content: string): HeadTag => ({
+    tag: 'meta',
+    attrs: { [key]: k, content },
+  })
+
+  const tags: HeadTag[] = [
+    meta('name', 'description', seo.description),
+    meta(
+      'name',
+      'robots',
+      indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow',
+    ),
+  ]
+  if (canonical && indexable) tags.push({ tag: 'link', attrs: { rel: 'canonical', href: canonical } })
+
+  tags.push(
+    meta('property', 'og:site_name', SITE_NAME),
+    meta('property', 'og:locale', 'en_IN'),
+    meta('property', 'og:type', seo.type),
+    meta('property', 'og:title', seo.title),
+    meta('property', 'og:description', seo.description),
+  )
+  if (canonical) tags.push(meta('property', 'og:url', canonical))
+  tags.push(
+    meta('property', 'og:image', image),
+    meta('property', 'og:image:width', String(seo.image.width)),
+    meta('property', 'og:image:height', String(seo.image.height)),
+    meta('property', 'og:image:alt', seo.image.alt),
+  )
+  if (seo.article) {
+    tags.push(
+      meta('property', 'article:published_time', seo.article.publishedTime),
+      meta('property', 'article:modified_time', seo.article.modifiedTime),
+      meta('property', 'article:section', seo.article.section),
+    )
+  }
+  tags.push(
+    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('name', 'twitter:title', seo.title),
+    meta('name', 'twitter:description', seo.description),
+    meta('name', 'twitter:image', image),
+    meta('name', 'twitter:image:alt', seo.image.alt),
+  )
+  if (seo.jsonLd) {
+    tags.push({
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      // Escape `<` so content can never close the script element.
+      content: JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c'),
+    })
+  }
+  return tags
+}
+
+function escapeAttr(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+export function escapeHtml(value: string) {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/** Static HTML for the prerenderer. Every managed tag carries `data-seo`. */
+export function renderHeadTags(seo: SeoData) {
+  const lines = [`<title>${escapeHtml(seo.title)}</title>`]
+  for (const t of headTags(seo)) {
+    const attrs = Object.entries({ ...t.attrs, 'data-seo': '' })
+      .map(([k, v]) => (v === '' ? k : `${k}="${escapeAttr(v)}"`))
+      .join(' ')
+    lines.push(t.tag === 'script' ? `<script ${attrs}>${t.content}</script>` : `<${t.tag} ${attrs} />`)
+  }
+  return lines.join('\n    ')
+}
+
+/** Client: replace managed head tags after in-app navigation. Idempotent. */
+export function applySeo(seo: SeoData) {
+  if (typeof document === 'undefined') return
+  document.title = seo.title
+  document.head
+    .querySelectorAll('[data-seo], meta[name="description"]')
+    .forEach((el) => el.remove())
+  for (const t of headTags(seo)) {
+    const el = document.createElement(t.tag)
+    Object.entries(t.attrs).forEach(([k, v]) => el.setAttribute(k, v))
+    el.setAttribute('data-seo', '')
+    if (t.tag === 'script') el.textContent = t.content
+    document.head.appendChild(el)
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Crawl files                                                          */
+/* ------------------------------------------------------------------ */
+
+/** Canonical, indexable routes for the sitemap and prerenderer. */
+export function indexableRoutes(): { path: string; lastmod?: string }[] {
+  const latest = articles.reduce(
+    (max, a) => (Date.parse(a.updatedAt) > Date.parse(max) ? a.updatedAt : max),
+    articles[0]?.updatedAt ?? '',
+  )
+  return [
+    { path: '/' },
+    { path: '/work' },
+    { path: BLOG_PATH, lastmod: latest || undefined },
+    ...articles.map((a) => ({ path: articlePath(a), lastmod: a.updatedAt })),
+  ]
+}
+
+export function renderSitemap() {
+  const urls = indexableRoutes()
+    .map((r) => {
+      const lastmod = r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ''
+      return `  <url>\n    <loc>${escapeHtml(absoluteUrl(r.path))}</loc>${lastmod}\n  </url>`
+    })
+    .join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+}
+
+export function renderRobots() {
+  if (!ALLOW_INDEXING) return 'User-agent: *\nDisallow: /\n'
+  return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+}

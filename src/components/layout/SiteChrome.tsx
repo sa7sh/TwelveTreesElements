@@ -56,7 +56,7 @@ export function SiteHeader() {
               }`}
             />
           </AppLink>
-          <nav className="hidden items-center gap-s6 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-s5 md:flex lg:gap-s6" aria-label="Primary">
             {NAV.map((item) => (
               <AppLink
                 key={item.href}
@@ -137,7 +137,7 @@ export function MobileBottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
       aria-label="Mobile"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-4">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
         {MOBILE_NAV.map((item) => (
           <li key={item.href}>
             <AppLink

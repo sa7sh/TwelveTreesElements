@@ -75,5 +75,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), contactApiDevPlugin()],
+    define: {
+      // Lets the SEO layer emit noindex on Vercel preview deployments.
+      'import.meta.env.VITE_DEPLOY_ENV': JSON.stringify(process.env.VERCEL_ENV ?? ''),
+    },
+    ssr: {
+      // Bundle browser-oriented packages into the prerender build.
+      noExternal: ['gsap', 'lenis'],
+    },
   }
 })

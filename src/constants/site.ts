@@ -18,6 +18,7 @@ export const NAV = [
   { label: 'Services', href: '/#services' },
   { label: 'About', href: '/#philosophy' },
   { label: 'Contact', href: '/#contact' },
+  { label: 'Blog', href: '/blog' },
 ] as const
 
 export const MOBILE_NAV = [
@@ -25,4 +26,5 @@ export const MOBILE_NAV = [
   { label: 'Work', href: '/work' },
   { label: 'Services', href: '/#services' },
   { label: 'Contact', href: '/#contact' },
+  { label: 'Blog', href: '/blog' },
 ] as const

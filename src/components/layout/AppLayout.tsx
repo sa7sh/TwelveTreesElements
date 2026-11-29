@@ -4,6 +4,7 @@ import { FooterSection } from '../sections/FooterSection'
 import { MobileBottomNav, SiteHeader, SkipLink } from './SiteChrome'
 import { getLenis, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { applySeo, getRouteSeo } from '../../lib/seo'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -24,12 +25,24 @@ function ScrollToTop() {
   return null
 }
 
+/** Keeps title, meta, canonical and JSON-LD in sync on client navigation. */
+function RouteSeo() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    applySeo(getRouteSeo(pathname))
+  }, [pathname])
+
+  return null
+}
+
 export function AppLayout() {
   useSmoothScroll()
 
   return (
     <>
       <ScrollToTop />
+      <RouteSeo />
       <SkipLink />
       <SiteHeader />
       <Outlet />

@@ -33,7 +33,10 @@ export function FooterSection() {
             <p>{SITE.address}</p>
           </div>
         </div>
-        <p className="mt-s8 font-sans text-caption text-ink-subtle">
+        <p
+          className="mt-s8 font-sans text-caption text-ink-subtle"
+          suppressHydrationWarning
+        >
           © {year} {SITE.legalName}
         </p>
       </SectionShell>

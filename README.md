@@ -73,3 +73,21 @@ export default defineConfig([
 ])
 
 ```
+
+## Blog (`/blog`)
+
+Articles live in `src/data/blog/articles/*.ts` and are registered in `src/data/blog/index.ts`. That one list feeds the listing, `/blog/:slug` pages, related articles, JSON-LD, the prerendered HTML and `sitemap.xml`.
+
+**Add an article:** create a file in `src/data/blog/articles/`, add it to the list in `index.ts`, and add images (see below). If it replaces an old URL, put the old path in `legacyPaths` **and** add a matching 301 in `vercel.json` (the build fails if one is missing).
+
+**Images:** source photos sit in `12t/`. Map them in `scripts/optimize-blog-images.py`, run `python -I scripts/optimize-blog-images.py`, then declare sizes in `src/data/blog/images.ts`. The script outputs responsive WebP files plus a 1200×630 social image to `public/images/blog/`.
+
+**Build:** `npm run build` builds the client, builds an SSR bundle (`dist-ssr/`), then runs `scripts/prerender.mjs`. That script writes full HTML for every blog route, route-level `<head>` tags for `/` and `/work`, plus `404.html`, `sitemap.xml` and `robots.txt`.
+
+**Environment:**
+
+| Variable | Purpose |
+|----------|---------|
+| `VITE_SITE_URL` | Canonical production origin used for canonicals, OG URLs, JSON-LD and the sitemap. Defaults to `https://twelvetreeselements.com`. |
+| `VITE_NOINDEX=true` | Force `noindex` for a build. |
+| `VERCEL_ENV` | Set by Vercel. `preview` builds are automatically `noindex`. `*.vercel.app` hosts also get an `X-Robots-Tag: noindex` header (see `vercel.json`). |

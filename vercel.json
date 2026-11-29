@@ -1,0 +1,75 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/10-space-saving-2-bhk-interior-design-ideas",
+      "destination": "/blog/10-space-saving-2-bhk-interior-design-ideas",
+      "statusCode": 301
+    },
+    {
+      "source": "/luxury-villa-interior-design-ideas-for-elegant-living-in-navi-mumbai",
+      "destination": "/blog/luxury-villa-interior-design-ideas-for-elegant-living-in-navi-mumbai",
+      "statusCode": 301
+    },
+    {
+      "source": "/luxury-apartment-interior-design-ideas-for-modern-living-in-navi-mumbai",
+      "destination": "/blog/luxury-apartment-interior-design-ideas-for-modern-living-in-navi-mumbai",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-turnkey-interior-design-is-the-smart-choice-for-luxury-homes-in-navi-mumbai",
+      "destination": "/blog/why-turnkey-interior-design-is-the-smart-choice-for-luxury-homes-in-navi-mumbai",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-choose-the-right-luxury-interior-designer-in-navi-mumbai",
+      "destination": "/blog/how-to-choose-the-right-luxury-interior-designer-in-navi-mumbai",
+      "statusCode": 301
+    },
+    {
+      "source": "/763-2",
+      "destination": "/blog/why-hiring-a-luxury-interior-designer-in-navi-mumbai-is-worth-the-investment",
+      "statusCode": 301
+    },
+    {
+      "source": "/luxury-interior-design-trends-shaping-mumbai-homes-in-2026",
+      "destination": "/blog/luxury-interior-design-trends-shaping-mumbai-homes-in-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/interior-designing",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/blog",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!blog/|api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    }
+  ]
+}
