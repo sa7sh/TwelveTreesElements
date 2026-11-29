@@ -15,6 +15,13 @@ function searchText(article: Article) {
 
 const searchIndex = new Map(articles.map((a) => [a.slug, searchText(a)]))
 
+const categoryCounts: Partial<Record<CategoryFilter, number>> = {
+  All: articles.length,
+  ...Object.fromEntries(
+    blogCategories.map((c) => [c, articles.filter((a) => a.category === c).length]),
+  ),
+}
+
 function matches(article: Article, tokens: string[]) {
   const haystack = searchIndex.get(article.slug) ?? ''
   return tokens.every((token) => haystack.includes(token))
@@ -51,21 +58,18 @@ export function BlogPage() {
 
   return (
     <main id="main">
-      <SectionShell width="wide" className="pt-s9 md:pt-s10" ariaLabelledby="blog-heading">
-        <div className="grid gap-s6 lg:grid-cols-12 lg:items-end lg:gap-s8">
-          <div className="lg:col-span-7">
-            <FolioLabel mark>{BLOG_NAME}</FolioLabel>
-            <h1
-              id="blog-heading"
-              className="mt-s4 font-display text-display-l leading-[1.08] font-medium tracking-[-0.02em] text-ink"
-            >
-              Ideas and advice for considered interiors
-            </h1>
-          </div>
-          <p className="max-w-[52ch] font-sans text-body leading-relaxed text-ink-muted lg:col-span-5 lg:pb-s2">
-            Notes from our studio on luxury apartments and villas, space-saving
-            2&nbsp;BHK planning, materials and turnkey interior design, written
-            for homeowners across Mumbai and Navi Mumbai.
+      <SectionShell width="wide" className="pt-s7 md:pt-s8" ariaLabelledby="blog-heading">
+        <div className="max-w-[56rem]">
+          <FolioLabel mark>{BLOG_NAME}</FolioLabel>
+          <h1
+            id="blog-heading"
+            className="mt-s4 font-display text-display-l leading-[1.08] font-medium tracking-[-0.02em] text-ink"
+          >
+            Ideas and advice for considered interiors
+          </h1>
+          <p className="mt-s5 max-w-[52ch] font-sans text-body leading-relaxed text-ink-muted">
+            Studio insights on luxury homes, smart space planning, materials, and
+            turnkey interiors across Mumbai and Navi Mumbai.
           </p>
         </div>
       </SectionShell>
@@ -97,6 +101,7 @@ export function BlogPage() {
           <ArticleFilters
             categories={blogCategories}
             active={category}
+            counts={categoryCounts}
             onCategoryChange={setCategory}
             query={query}
             onQueryChange={setQuery}

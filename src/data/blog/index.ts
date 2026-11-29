@@ -79,6 +79,23 @@ function blockText(block: ArticleBlock): string {
   }
 }
 
+/** Stable anchor id for a body heading, so sections can be deep-linked. */
+export function headingId(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+}
+
+/** Top-level (H2) sections, for the "In this article" navigation. */
+export function articleSections(article: Article) {
+  return article.content
+    .filter((b): b is Extract<ArticleBlock, { type: 'h2' }> => b.type === 'h2')
+    .map((b) => ({ id: headingId(b.text), title: b.text }))
+}
+
 export function wordCount(article: Article) {
   const text = [...article.intro, ...article.content.map(blockText)].map(plainText).join(' ')
   return text.split(/\s+/).filter(Boolean).length

@@ -5,6 +5,8 @@ export type CategoryFilter = BlogCategory | 'All'
 type Props = {
   categories: readonly BlogCategory[]
   active: CategoryFilter
+  /** Article count per option, shown beside each label. */
+  counts: Partial<Record<CategoryFilter, number>>
   onCategoryChange: (category: CategoryFilter) => void
   query: string
   onQueryChange: (query: string) => void
@@ -17,6 +19,7 @@ type Props = {
 export function ArticleFilters({
   categories,
   active,
+  counts,
   onCategoryChange,
   query,
   onQueryChange,
@@ -24,8 +27,8 @@ export function ArticleFilters({
   const options: CategoryFilter[] = ['All', ...categories]
 
   return (
-    <div className="flex flex-col gap-s5 border-y border-line py-s4 md:flex-row md:items-center md:justify-between">
-      <div role="group" aria-label="Filter by category" className="-mx-s1 flex flex-wrap gap-s2">
+    <div className="flex flex-col gap-s5 border-b border-line pb-s5 md:flex-row md:items-center md:justify-between">
+      <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-s2">
         {options.map((option) => {
           const selected = option === active
           return (
@@ -34,13 +37,21 @@ export function ArticleFilters({
               type="button"
               aria-pressed={selected}
               onClick={() => onCategoryChange(option)}
-              className={`min-h-11 rounded-sm px-s4 font-sans text-body-sm transition-colors duration-150 ${
+              className={`group inline-flex min-h-11 items-center gap-s2 rounded-sm border px-s4 font-sans text-body-sm transition-[background-color,border-color,color] duration-200 ease-out ${
                 selected
-                  ? 'bg-ink text-bg'
-                  : 'text-ink-muted hover:bg-accent-muted hover:text-ink'
+                  ? 'border-ink bg-ink text-bg'
+                  : 'border-line bg-bg-elevated/60 text-ink-muted hover:border-line-strong hover:bg-bg-elevated hover:text-ink'
               }`}
             >
               {option}
+              <span
+                aria-hidden="true"
+                className={`font-sans text-caption tabular-nums transition-colors duration-200 ${
+                  selected ? 'text-bg/60' : 'text-ink-subtle group-hover:text-ink-muted'
+                }`}
+              >
+                {counts[option] ?? 0}
+              </span>
             </button>
           )
         })}
