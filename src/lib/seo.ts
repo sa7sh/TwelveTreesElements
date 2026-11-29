@@ -9,6 +9,15 @@ import {
   type Article,
 } from '../data/blog'
 import { imageSrc, ogImagePath } from '../data/blog/images'
+import {
+  WORK_PATH,
+  getWorkCategory,
+  workCategories,
+  workImageSrc,
+  workOgImagePath,
+  workPath,
+  type WorkCategory,
+} from '../data/work'
 
 /**
  * Route-level SEO: one function (`getRouteSeo`) describes every route's head.
@@ -170,6 +179,78 @@ const WORK_SEO: SeoData = {
   ),
 }
 
+/**
+ * Work category page: CollectionPage whose main entity is an ImageGallery of
+ * the folder's images, plus the Service it illustrates. Images carry only
+ * their URL, size and visible description — no invented project records.
+ */
+function workCategorySeo(category: WorkCategory): SeoData {
+  const path = workPath(category)
+  const url = absoluteUrl(path)
+  const og = workOgImagePath(category)
+  return {
+    title: category.seo.title,
+    description: category.seo.description,
+    canonicalPath: path,
+    type: 'website',
+    image: { path: og, width: 1200, height: 630, alt: category.seo.ogAlt },
+    jsonLd: graph(
+      organizationNode(),
+      websiteNode(),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: category.seo.title,
+        headline: category.headline,
+        description: category.seo.description,
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': `${url}#service` },
+        primaryImageOfPage: { '@id': `${url}#hero` },
+        mainEntity: { '@id': `${url}#gallery` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: category.seo.serviceType,
+        serviceType: category.seo.serviceType,
+        description: category.intro,
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: 'Mumbai' },
+          { '@type': 'City', name: 'Navi Mumbai' },
+        ],
+        url,
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': `${url}#gallery`,
+        name: `${category.title} portfolio`,
+        url,
+        numberOfItems: category.images.length,
+        associatedMedia: category.images.map((img) => ({
+          '@type': 'ImageObject',
+          ...(img === category.hero ? { '@id': `${url}#hero` } : {}),
+          contentUrl: absoluteUrl(workImageSrc(img)),
+          width: img.width,
+          height: img.height,
+          description: img.alt,
+        })),
+      },
+      {
+        ...breadcrumbNode([
+          { name: 'Home', path: '/' },
+          { name: 'Work', path: WORK_PATH },
+          { name: category.title, path },
+        ]),
+        '@id': `${url}#breadcrumb`,
+      },
+    ),
+  }
+}
+
 function blogSeo(): SeoData {
   return {
     title: `Interior Design Journal | ${SITE_NAME}`,
@@ -260,7 +341,11 @@ export function normalizePath(pathname: string) {
 export function getRouteSeo(pathname: string): SeoData {
   const path = normalizePath(pathname)
   if (path === '/') return HOME_SEO
-  if (path === '/work') return WORK_SEO
+  if (path === WORK_PATH) return WORK_SEO
+  if (path.startsWith(`${WORK_PATH}/`)) {
+    const category = getWorkCategory(path.slice(WORK_PATH.length + 1))
+    return category ? workCategorySeo(category) : NOT_FOUND_SEO
+  }
   if (path === BLOG_PATH) return blogSeo()
   if (path.startsWith(`${BLOG_PATH}/`)) {
     const article = getArticle(path.slice(BLOG_PATH.length + 1))
@@ -388,7 +473,8 @@ export function indexableRoutes(): { path: string; lastmod?: string }[] {
   )
   return [
     { path: '/' },
-    { path: '/work' },
+    { path: WORK_PATH },
+    ...workCategories.map((c) => ({ path: workPath(c) })),
     { path: BLOG_PATH, lastmod: latest || undefined },
     ...articles.map((a) => ({ path: articlePath(a), lastmod: a.updatedAt })),
   ]

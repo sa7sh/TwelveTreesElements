@@ -227,3 +227,44 @@ body {
   object-fit: cover;
   object-position: center;
 }
+
+/* Work gallery viewer */
+.gallery-dialog[open] {
+  animation: gallery-in 240ms ease-out;
+}
+
+.gallery-dialog::backdrop {
+  animation: gallery-in 240ms ease-out;
+}
+
+.gallery-image {
+  animation: gallery-image-in 320ms ease-out;
+}
+
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gallery-image-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* Work dropdown */
+.nav-dropdown {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+.nav-dropdown[data-open="true"] {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0s;
+}

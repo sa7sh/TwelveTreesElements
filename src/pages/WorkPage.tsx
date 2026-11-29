@@ -3,6 +3,7 @@ import { TextLink } from '../components/common/TextLink'
 import { ProjectExhibit } from '../components/projects/ProjectExhibit'
 import { SectionShell } from '../components/layout/SectionShell'
 import { featuredProjects } from '../data/projects'
+import { WorkCategoryNav } from '../components/work/WorkCategoryNav'
 import { useReveal } from '../hooks/useReveal'
 
 export function WorkPage() {
@@ -32,6 +33,9 @@ export function WorkPage() {
             Rooms composed with quiet precision — residential and commercial
             work in Mumbai and Navi Mumbai.
           </p>
+          <div data-reveal-item className="mt-s5">
+            <WorkCategoryNav />
+          </div>
         </div>
 
         <div ref={galleryRef} className="mt-s8">

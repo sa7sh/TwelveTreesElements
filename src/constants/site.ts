@@ -13,6 +13,13 @@ export const SITE = {
     'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe, Vashi, Navi Mumbai',
 } as const
 
+/** Work dropdown items (one page per portfolio category). */
+export const WORK_NAV = [
+  { label: 'Residential', href: '/work/residential' },
+  { label: 'Commercial', href: '/work/commercial' },
+  { label: 'Bespoke Furniture', href: '/work/bespoke-furniture' },
+] as const
+
 export const NAV = [
   { label: 'Work', href: '/work' },
   { label: 'Services', href: '/#services' },

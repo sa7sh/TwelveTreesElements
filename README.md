@@ -91,3 +91,11 @@ Articles live in `src/data/blog/articles/*.ts` and are registered in `src/data/b
 | `VITE_SITE_URL` | Canonical production origin used for canonicals, OG URLs, JSON-LD and the sitemap. Defaults to `https://twelvetreeselements.com`. |
 | `VITE_NOINDEX=true` | Force `noindex` for a build. |
 | `VERCEL_ENV` | Set by Vercel. `preview` builds are automatically `noindex`. `*.vercel.app` hosts also get an `X-Robots-Tag: noindex` header (see `vercel.json`). |
+
+## Work (`/work/residential`, `/work/commercial`, `/work/bespoke-furniture`)
+
+One template (`src/pages/WorkCategoryPage.tsx`) renders all three pages from `src/data/work/categories.ts` (copy, hero/preview choices, alt text, SEO). The gallery (`src/components/work/PortfolioGallery.tsx` + `GalleryLightbox.tsx`) is shared; image counts come from the folders, nothing is hard-coded.
+
+**Images:** source photos stay untouched in `RESIDENTIAL/`, `COMMERCIAL/` and `BESPOKE FURNITURE/` (project subfolders are optional; their names become captions via `projects` in `categories.ts`). Run `python -I scripts/optimize-work-images.py` to export 200/480/960/1600px WebP variants and a 1200×630 `og.jpg` per category to `public/images/work/`, and to rewrite `src/data/work/manifest.generated.json`. New files appear as `<project>-<nn>`; add their alt text in `categories.ts`. Videos are skipped.
+
+**Add a category:** add a folder to `CATEGORIES` in the script, an entry to `categories.ts`, a slug to `WorkCategorySlug`, and a link to `WORK_NAV` in `src/constants/site.ts`. Routes, sitemap, prerendering and JSON-LD pick it up automatically.

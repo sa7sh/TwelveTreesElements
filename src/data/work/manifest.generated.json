@@ -1,0 +1,521 @@
+{
+  "residential": [
+    {
+      "slug": "elemental-residence-01",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/07ff2e74-0ed4-4de2-b308-17d7fb2ab84d (1).png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "elemental-residence-03",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/743ced0b-a1fc-4b9d-acb8-ee6b8b2ee3d0-md (1).jpeg",
+      "widths": [
+        200,
+        480,
+        800
+      ],
+      "width": 800,
+      "height": 533
+    },
+    {
+      "slug": "elemental-residence-04",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/8e968fae-4266-43bf-9e71-6fe5716b9ff0 (1).png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "elemental-residence-05",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/9d4877aa-2f7a-43b0-b89b-db93d63efe3d (1).png",
+      "widths": [
+        200,
+        480,
+        960
+      ],
+      "width": 960,
+      "height": 1440
+    },
+    {
+      "slug": "elemental-residence-06",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/ChatGPT Image Jan 12, 2026, 04_46_32 PM (1).png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "elemental-residence-09",
+      "project": "THE  ELEMENTAL RESIDENCE",
+      "source": "RESIDENTIAL/THE  ELEMENTAL RESIDENCE/e39ba440-7643-4e94-886f-bf16f0f31e75-md (1).jpeg",
+      "widths": [
+        200,
+        480,
+        800
+      ],
+      "width": 800,
+      "height": 533
+    },
+    {
+      "slug": "amber-living-01",
+      "project": "THE AMBER LIVING",
+      "source": "RESIDENTIAL/THE AMBER LIVING/07 (1).png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "amber-living-04",
+      "project": "THE AMBER LIVING",
+      "source": "RESIDENTIAL/THE AMBER LIVING/WhatsApp Image 2025-03-31 at 9.16.30 PM edit.jpg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 716
+    },
+    {
+      "slug": "amber-living-07",
+      "project": "THE AMBER LIVING",
+      "source": "RESIDENTIAL/THE AMBER LIVING/a529cb05-7fcd-449a-91da-b62d5d84be62 (1) (1).png",
+      "widths": [
+        200,
+        480,
+        960,
+        1086
+      ],
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "slug": "amber-living-08",
+      "project": "THE AMBER LIVING",
+      "source": "RESIDENTIAL/THE AMBER LIVING/e4a7bc5b-2575-4ed6-99fb-27eed88a95fb (1).png",
+      "widths": [
+        200,
+        480,
+        960
+      ],
+      "width": 960,
+      "height": 1442
+    },
+    {
+      "slug": "refined-abode-01",
+      "project": "THE REFINED ABODE",
+      "source": "RESIDENTIAL/THE REFINED ABODE/WhatsApp Image 2024-08-10 at 10.31.45 PM (4) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 2133
+    },
+    {
+      "slug": "refined-abode-06",
+      "project": "THE REFINED ABODE",
+      "source": "RESIDENTIAL/THE REFINED ABODE/WhatsApp Image 2024-08-10 at 10.31.50 PM (3) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 2133
+    },
+    {
+      "slug": "refined-abode-07",
+      "project": "THE REFINED ABODE",
+      "source": "RESIDENTIAL/THE REFINED ABODE/WhatsApp Image 2024-08-10 at 10.31.58 PM (1) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 2133
+    },
+    {
+      "slug": "refined-abode-09",
+      "project": "THE REFINED ABODE",
+      "source": "RESIDENTIAL/THE REFINED ABODE/WhatsApp Image 2024-08-10 at 10.32.04 PM (4) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 2133
+    },
+    {
+      "slug": "refined-abode-10",
+      "project": "THE REFINED ABODE",
+      "source": "RESIDENTIAL/THE REFINED ABODE/WhatsApp Image 2024-08-10 at 10.32.05 PM (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 2133
+    },
+    {
+      "slug": "timeless-residence-01",
+      "project": "THE TIMELESS RESIDENCE",
+      "source": "RESIDENTIAL/THE TIMELESS RESIDENCE/WhatsApp Image 2024-12-06 at 9.57.50 AM (11).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1200
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "slug": "timeless-residence-04",
+      "project": "THE TIMELESS RESIDENCE",
+      "source": "RESIDENTIAL/THE TIMELESS RESIDENCE/WhatsApp Image 2024-12-06 at 9.57.50 AM (4) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1200
+      ],
+      "width": 1200,
+      "height": 1600
+    }
+  ],
+  "commercial": [
+    {
+      "slug": "site-2-01",
+      "project": "SITE 2",
+      "source": "COMMERCIAL/SITE 2/Screenshot 2026-11-21 230358.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1487
+      ],
+      "width": 1487,
+      "height": 827
+    },
+    {
+      "slug": "site-2-02",
+      "project": "SITE 2",
+      "source": "COMMERCIAL/SITE 2/Screenshot 2026-11-21 230419.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1492
+      ],
+      "width": 1492,
+      "height": 831
+    },
+    {
+      "slug": "site-2-03",
+      "project": "SITE 2",
+      "source": "COMMERCIAL/SITE 2/Screenshot 2026-11-21 230436.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1496
+      ],
+      "width": 1496,
+      "height": 831
+    },
+    {
+      "slug": "site-2-04",
+      "project": "SITE 2",
+      "source": "COMMERCIAL/SITE 2/Screenshot 2026-11-21 230456.png",
+      "widths": [
+        200,
+        480,
+        960
+      ],
+      "width": 960,
+      "height": 716
+    },
+    {
+      "slug": "golden-hour-restaurant-and-bar-01",
+      "project": "THE  GOLDEN HOUR RESTAURANT AND BAR",
+      "source": "COMMERCIAL/THE  GOLDEN HOUR RESTAURANT AND BAR/Copy of 5e61325c-a86f-49e3-88f8-1ac806489946.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "golden-hour-restaurant-and-bar-02",
+      "project": "THE  GOLDEN HOUR RESTAURANT AND BAR",
+      "source": "COMMERCIAL/THE  GOLDEN HOUR RESTAURANT AND BAR/Copy of 7777c6a8-ffac-48e1-a187-3ec82403b25f.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "golden-hour-restaurant-and-bar-03",
+      "project": "THE  GOLDEN HOUR RESTAURANT AND BAR",
+      "source": "COMMERCIAL/THE  GOLDEN HOUR RESTAURANT AND BAR/Copy of 7c1892b0-02b5-4227-ba98-091f18aebd29.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "golden-hour-restaurant-and-bar-04",
+      "project": "THE  GOLDEN HOUR RESTAURANT AND BAR",
+      "source": "COMMERCIAL/THE  GOLDEN HOUR RESTAURANT AND BAR/Copy of 99218438-a300-4243-ae00-fe56073d328a.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "golden-hour-restaurant-and-bar-05",
+      "project": "THE  GOLDEN HOUR RESTAURANT AND BAR",
+      "source": "COMMERCIAL/THE  GOLDEN HOUR RESTAURANT AND BAR/Copy of ec7d56ff-c6e2-40a2-b278-37a4dafee6a0.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "art-of-pouring-resto-bar-01",
+      "project": "THE ART OF POURING RESTO-BAR",
+      "source": "COMMERCIAL/THE ART OF POURING RESTO-BAR/Screenshot 2026-11-21 230328.png",
+      "widths": [
+        200,
+        480,
+        960
+      ],
+      "width": 960,
+      "height": 538
+    },
+    {
+      "slug": "art-of-pouring-resto-bar-02",
+      "project": "THE ART OF POURING RESTO-BAR",
+      "source": "COMMERCIAL/THE ART OF POURING RESTO-BAR/Screenshot 2026-11-21 230524.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1350
+      ],
+      "width": 1350,
+      "height": 760
+    },
+    {
+      "slug": "art-of-pouring-resto-bar-03",
+      "project": "THE ART OF POURING RESTO-BAR",
+      "source": "COMMERCIAL/THE ART OF POURING RESTO-BAR/Screenshot 2026-11-21 230550.png",
+      "widths": [
+        200,
+        480,
+        960,
+        1497
+      ],
+      "width": 1497,
+      "height": 827
+    }
+  ],
+  "bespoke-furniture": [
+    {
+      "slug": "bespoke-furniture-01",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-01-10 at 10.35.01 AM (2).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1280
+      ],
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "slug": "bespoke-furniture-02",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-01 at 5.27.28 PM.jpeg",
+      "widths": [
+        200,
+        480,
+        960
+      ],
+      "width": 960,
+      "height": 1272
+    },
+    {
+      "slug": "bespoke-furniture-03",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-01 at 5.27.29 PM (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1200
+      ],
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-04",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.09.39 AM (2).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-05",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.06 AM (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-06",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.06 AM (4) (1).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-07",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.06 AM.jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "slug": "bespoke-furniture-08",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.07 AM (2).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-09",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.07 AM (3).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "slug": "bespoke-furniture-10",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.07 AM (4).jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    },
+    {
+      "slug": "bespoke-furniture-11",
+      "project": null,
+      "source": "BESPOKE FURNITURE/WhatsApp Image 2025-05-20 at 12.10.07 AM.jpeg",
+      "widths": [
+        200,
+        480,
+        960,
+        1066
+      ],
+      "width": 1066,
+      "height": 1600
+    }
+  ]
+}
