@@ -3,16 +3,15 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FolioLabel } from '../common/FolioLabel'
 import { TextLink } from '../common/TextLink'
-import { featuredProjects } from '../../data/projects'
+import { AppLink } from '../common/AppLink'
+import { Magnetic } from '../common/Magnetic'
+import { homeHero } from '../../data/home'
+import { workImageSrc, workImageSrcSet } from '../../data/work'
 import { motion } from '../../constants/motion'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useReveal } from '../../hooks/useReveal'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const signatureProject =
-  featuredProjects.find((project) => project.chapter === 'signature') ??
-  featuredProjects[0]
 
 export function HeroOpeningSection() {
   const rootRef = useRef<HTMLElement>(null)
@@ -21,7 +20,7 @@ export function HeroOpeningSection() {
   const continuationRef = useRef<HTMLImageElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
-  const captionReveal = useReveal<HTMLDivElement>({ preset: 'gallery' })
+  const captionReveal = useReveal<HTMLDListElement>({ preset: 'gallery' })
 
   useEffect(() => {
     const root = rootRef.current
@@ -97,6 +96,8 @@ export function HeroOpeningSection() {
     }
   }, [reduced])
 
+  const { opening: openingImage, continuation: continuationImage, facts } = homeHero
+
   return (
     <section id="hero" ref={rootRef} aria-labelledby="hero-heading">
       <div className="mx-auto w-full max-w-[100rem] px-s5 md:px-s7 lg:px-s8">
@@ -106,64 +107,75 @@ export function HeroOpeningSection() {
         >
           <img
             ref={openingRef}
-            src={signatureProject.homepageImages.opening.src}
-            alt={signatureProject.homepageImages.opening.alt}
-            width={2200}
-            height={1238}
+            src={workImageSrc(openingImage)}
+            srcSet={workImageSrcSet(openingImage)}
+            sizes="(min-width: 1600px) 1536px, 100vw"
+            alt={openingImage.alt}
+            width={openingImage.width}
+            height={openingImage.height}
             fetchPriority="high"
             decoding="async"
-            className="img-cover absolute inset-0 object-[center_45%] will-change-transform"
+            className="img-cover absolute inset-0 object-[center_55%] will-change-transform"
           />
           <img
             ref={continuationRef}
-            src={signatureProject.homepageImages.continuation.src}
-            alt={signatureProject.homepageImages.continuation.alt}
-            width={2000}
-            height={1125}
+            src={workImageSrc(continuationImage)}
+            srcSet={workImageSrcSet(continuationImage)}
+            sizes="(min-width: 1600px) 1536px, 100vw"
+            alt={continuationImage.alt}
+            width={continuationImage.width}
+            height={continuationImage.height}
+            fetchPriority="low"
             decoding="async"
             aria-hidden={reduced ? true : undefined}
-            className="img-cover absolute inset-0 object-[center_40%] will-change-transform"
+            className="img-cover absolute inset-0 object-[center_45%] will-change-transform"
           />
           <div
             ref={copyRef}
-            className="absolute right-0 bottom-0 left-0 bg-bg/95 px-s5 py-s6 will-change-transform md:right-auto md:max-w-[38rem] md:px-s7 md:py-s7 lg:max-w-[43rem]"
+            className="absolute right-0 bottom-0 left-0 bg-bg/95 px-s5 py-s6 will-change-transform md:right-auto md:max-w-[38rem] md:px-s7 md:py-s7 lg:max-w-[44rem]"
           >
-            <FolioLabel>Twelve Trees Elements</FolioLabel>
+            <FolioLabel>Interior design studio · Mumbai &amp; Navi Mumbai</FolioLabel>
             <h1
               id="hero-heading"
               className="mt-s3 max-w-[18ch] font-display text-display-l font-medium leading-[1.08] tracking-[-0.02em] text-ink lg:text-display-xl"
             >
-              Timeless spaces, shaped with quiet precision.
+              Thoughtfully designed spaces, distinctly yours.
             </h1>
-            <p className="mt-s4 max-w-[46ch] font-sans text-body-sm leading-relaxed text-ink-muted">
-              Residential and commercial interiors composed through honest
-              materials, thoughtful detail, and exacting craft.
+            <p className="mt-s4 max-w-[48ch] font-sans text-body-sm leading-relaxed text-ink-muted">
+              Residential and commercial interiors, designed and built with
+              care.
             </p>
-            <div className="mt-s5">
-              <TextLink href="#signature-project">Enter the project</TextLink>
+            <div className="mt-s5 flex flex-wrap items-center gap-x-s6 gap-y-s3">
+              <Magnetic>
+                <AppLink
+                  to="/work"
+                  className="inline-flex min-h-11 items-center justify-center bg-ink px-6 py-3 font-sans text-body-sm font-medium text-bg transition-opacity duration-150 hover:opacity-90"
+                >
+                  Explore our work
+                </AppLink>
+              </Magnetic>
+              <TextLink href="#contact">Start a project</TextLink>
             </div>
           </div>
         </div>
       </div>
 
-      <div
-        id="signature-project"
-        className="mx-auto w-full max-w-[90rem] px-s5 pt-s6 pb-s10 md:px-s7 lg:px-s8 lg:pt-s8 lg:pb-s11"
-      >
-        <div ref={captionReveal} className="max-w-[36rem]">
-          <div data-reveal-item>
-            <FolioLabel>{signatureProject.category}</FolioLabel>
-            <h2 className="mt-s2 font-display text-display-m font-medium leading-[1.12] tracking-[-0.015em] text-ink lg:text-display-l">
-              {signatureProject.title}
-            </h2>
-            <p className="mt-s2 font-sans text-body-sm text-ink-subtle">
-              {signatureProject.location}
-            </p>
-            <div className="mt-s5">
-              <TextLink href="/work">View project</TextLink>
+      <div className="mx-auto w-full max-w-[90rem] px-s5 pt-s6 pb-s8 md:px-s7 lg:px-s8 lg:pt-s7 lg:pb-s9">
+        <dl
+          ref={captionReveal}
+          className="grid grid-cols-2 gap-x-s5 gap-y-s5 border-b border-line pb-s6 lg:grid-cols-4 lg:gap-x-s7"
+        >
+          {facts.map((fact) => (
+            <div key={fact.label} data-reveal-item className="border-t border-line-strong pt-s4">
+              <dt className="font-sans text-caption font-medium tracking-[0.08em] text-accent uppercase">
+                {fact.label}
+              </dt>
+              <dd className="mt-s2 max-w-[26ch] font-display text-title leading-snug text-ink">
+                {fact.text}
+              </dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

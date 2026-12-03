@@ -77,6 +77,19 @@ const residential: WorkCategoryContent = {
     'THE REFINED ABODE': 'The Refined Abode',
     'THE TIMELESS RESIDENCE': 'The Timeless Residence',
   },
+  showcase: {
+    label: 'The residences',
+    heading: 'Explore each home in full',
+    intro:
+      'Four residences, each presented as its own collection. Open a home to move through every photograph from that project, room by room.',
+    // Covers avoid images already used by the hero and Selected Homes preview.
+    covers: {
+      'THE  ELEMENTAL RESIDENCE': 'elemental-residence-05',
+      'THE AMBER LIVING': 'amber-living-07',
+      'THE REFINED ABODE': 'refined-abode-10',
+      'THE TIMELESS RESIDENCE': 'timeless-residence-01',
+    },
+  },
   alts: {
     'elemental-residence-01':
       'Bedroom with a blue upholstered headboard, leaf-print bedding and a wall-mounted study desk below lit shelving',

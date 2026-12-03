@@ -13,6 +13,12 @@ export const SITE = {
     'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe, Vashi, Navi Mumbai',
 } as const
 
+/** Social profiles linked from the studio's published website. */
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/twelvetreeselements/',
+  facebook: 'https://www.facebook.com/profile.php?id=100063931969380',
+} as const
+
 /** Work dropdown items (one page per portfolio category). */
 export const WORK_NAV = [
   { label: 'Residential', href: '/work/residential' },

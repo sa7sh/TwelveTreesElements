@@ -1,21 +1,7 @@
 import { FolioLabel } from '../common/FolioLabel'
 import { SectionShell } from '../layout/SectionShell'
+import { homePrinciples } from '../../data/home'
 import { useReveal } from '../../hooks/useReveal'
-
-const assurances = [
-  {
-    title: 'Design grounded in real spaces',
-    copy: 'Every decision is tested against how a room will be used, built, touched, and lived with over time.',
-  },
-  {
-    title: 'Craft visible in the details',
-    copy: 'Material choices, joinery, finishes, and site execution are held to one coherent standard.',
-  },
-  {
-    title: 'Clarity throughout the work',
-    copy: 'Open communication keeps scope, decisions, and the path to handover understandable from beginning to end.',
-  },
-] as const
 
 export function WhyTwelveTreesSection() {
   const ref = useReveal<HTMLDivElement>({ preset: 'content' })
@@ -28,41 +14,40 @@ export function WhyTwelveTreesSection() {
     >
       <SectionShell width="wide" as="div" className="overflow-hidden">
         <div ref={ref}>
-          <FolioLabel data-reveal-item className="text-bg/55">
-            Why Twelve Trees
-          </FolioLabel>
-          <h2
-            id="why-twelve-trees-heading"
-            data-reveal-item
-            className="mt-s5 max-w-[16ch] font-display text-display-hero font-medium text-bg"
-          >
-            Trust is built in the distance between an idea and its execution.
-          </h2>
-
-          <div className="mt-s9 lg:ml-[25%] lg:grid lg:grid-cols-3 lg:gap-s8">
-            {assurances.map((assurance) => (
-              <article
-                key={assurance.title}
+          <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-s8">
+            <div className="lg:col-span-7">
+              <FolioLabel data-reveal-item className="text-bg/55">
+                Why Twelve Trees Elements
+              </FolioLabel>
+              <h2
+                id="why-twelve-trees-heading"
                 data-reveal-item
-                className="border-t border-bg/20 py-s6"
+                className="mt-s4 max-w-[18ch] font-display text-display-l font-medium leading-[1.1] tracking-[-0.015em] text-bg lg:text-display-xl"
               >
-                <h3 className="max-w-[18ch] font-display text-title font-medium leading-snug text-bg">
-                  {assurance.title}
+                The principles behind every project we take on.
+              </h2>
+            </div>
+          </div>
+
+          <div className="mt-s7 grid gap-x-s7 md:grid-cols-3 lg:mt-s8">
+            {homePrinciples.map((principle, index) => (
+              <article
+                key={principle.title}
+                data-reveal-item
+                className="border-t border-bg/20 py-s5 lg:py-s6"
+              >
+                <span aria-hidden className="font-display text-index italic text-bg/45">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-s2 max-w-[20ch] font-display text-title font-medium leading-snug text-bg">
+                  {principle.title}
                 </h3>
-                <p className="mt-s4 max-w-[34ch] font-sans text-body-sm leading-relaxed text-bg/60">
-                  {assurance.copy}
+                <p className="mt-s3 max-w-[36ch] font-sans text-body-sm leading-relaxed text-bg/65">
+                  {principle.text}
                 </p>
               </article>
             ))}
           </div>
-
-          <p
-            data-reveal-item
-            className="mt-s8 max-w-[44ch] font-display text-display-m leading-[1.25] text-bg/85 lg:ml-[25%]"
-          >
-            The result is not a signature look, but a space with lasting
-            character—resolved with precision and made for the people within it.
-          </p>
         </div>
       </SectionShell>
     </section>

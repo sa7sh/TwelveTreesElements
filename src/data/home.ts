@@ -1,6 +1,7 @@
 import materialsImage from '../assets/photography/materials.webp'
 import craftImage from '../assets/photography/craft.webp'
 import { projectImages } from './projects'
+import { getWorkCategory, workPath, type WorkCategorySlug, type WorkImage } from './work'
 
 export { featuredProjects } from './projects'
 export type {
@@ -128,3 +129,155 @@ export const whyChoose = [
       'Scope, decisions, and timelines stay visible so the path from concept to handover stays understandable.',
   },
 ] as const
+
+/* ------------------------------------------------------------------ */
+/* Homepage content (refined homepage)                                  */
+/* ------------------------------------------------------------------ */
+
+
+/**
+ * Homepage photography is read (never copied or modified) from the portfolio
+ * exports in /public/images/work, so alt text, sizes and srcsets stay in one
+ * place. Missing slugs fall back to the category hero instead of breaking.
+ */
+export function homeImage(category: WorkCategorySlug, slug: string): WorkImage {
+  const c = getWorkCategory(category)
+  if (!c) throw new Error(`Unknown work category: ${category}`)
+  const all = [...c.images, ...(c.showcase?.projects.flatMap((p) => p.images) ?? [])]
+  return all.find((img) => img.slug === slug) ?? c.hero
+}
+
+export const homeHero = {
+  /** Living room, The Elemental Residence (LCP image). */
+  opening: homeImage('residential', 'elemental-residence-06'),
+  /** Bedroom in the same residence, revealed on scroll. */
+  continuation: homeImage('residential', 'elemental-residence-04'),
+  facts: [
+    { label: 'Residential', text: 'Homes, apartments and villas' },
+    { label: 'Commercial', text: 'Offices, restaurants, bars and salons' },
+    { label: 'Engagement', text: 'Turnkey, consultancy, complete or partial' },
+    { label: 'Studio', text: 'Vashi, serving Mumbai and Navi Mumbai' },
+  ],
+} as const
+
+/** Bedroom with a botanical mural and walnut panelling, The Amber Living. */
+export const aboutImage = homeImage('residential', 'amber-living-08')
+
+export const studioValues = [
+  {
+    title: 'Designed around you',
+    text: 'Layouts are planned around your daily routine, your storage needs and how your family or team uses the space.',
+  },
+  {
+    title: 'Materials chosen with intent',
+    text: 'Finishes, textures and lighting are chosen for how they look, how they feel and how well they last over the years.',
+  },
+  {
+    title: 'Detail carried to site',
+    text: 'Woodwork, joints and custom pieces are drawn in detail and checked carefully while the work is built on site.',
+  },
+] as const
+
+export const serviceModes = [
+  {
+    index: '01',
+    title: 'Turnkey Design & Execution',
+    text: 'One studio from start to finish. We design your space, then manage and build it, so the finished room matches the design.',
+  },
+  {
+    index: '02',
+    title: 'Interior Consultancy',
+    text: 'For clients building with their own team. We provide layouts, design concepts and material guidance, and can support you on site when needed.',
+  },
+  {
+    index: '03',
+    title: 'Custom Furniture Design & Execution',
+    text: 'Furniture and carpentry designed for your room and made to measure, so the size, finish and function suit the space.',
+    href: workPath('bespoke-furniture'),
+    linkLabel: 'See bespoke furniture',
+  },
+  {
+    index: '04',
+    title: 'Complete or Partial Projects',
+    text: 'Work with us on a whole home or office, or on just one room or area, such as a kitchen, bedroom, workspace or reception. We can join at any stage of your project.',
+  },
+] as const
+
+export type HomeProjectTile = {
+  category: 'Residential' | 'Commercial'
+  name: string
+  image: WorkImage
+  href: string
+}
+
+const tile = (
+  category: HomeProjectTile['category'],
+  slug: WorkCategorySlug,
+  name: string,
+  imageSlug: string,
+): HomeProjectTile => ({ category, name, image: homeImage(slug, imageSlug), href: workPath(slug) })
+
+/** Real portfolio projects; names match the project folders. No invented details. */
+export const featuredWork = {
+  residential: [
+    tile('Residential', 'residential', 'The Amber Living', 'amber-living-01'),
+    tile('Residential', 'residential', 'The Refined Abode', 'refined-abode-09'),
+    tile('Residential', 'residential', 'The Timeless Residence', 'timeless-residence-04'),
+    tile('Residential', 'residential', 'The Elemental Residence', 'elemental-residence-01'),
+  ],
+  commercialFeature: tile(
+    'Commercial',
+    'commercial',
+    'The Golden Hour Restaurant and Bar',
+    'golden-hour-restaurant-and-bar-02',
+  ),
+  commercial: [
+    tile('Commercial', 'commercial', 'The Art of Pouring Resto-Bar', 'art-of-pouring-resto-bar-02'),
+    tile('Commercial', 'commercial', 'Salon interior', 'site-2-04'),
+  ],
+} as const
+
+export const homeProcess = [
+  {
+    index: '01',
+    title: 'Concept',
+    text: 'We understand your needs and lifestyle, and turn them into a personalised concept.',
+    steps: ['Requirements & lifestyle brief', 'Space planning', 'Design direction'],
+  },
+  {
+    index: '02',
+    title: 'Design',
+    text: '2D layouts, 3D visuals and material boards show you the space before work begins.',
+    steps: ['2D layouts & CAD drawings', '3D visualisations', 'Material & finish boards'],
+  },
+  {
+    index: '03',
+    title: 'Development',
+    text: 'We manage execution on site so the design is built as intended.',
+    steps: ['Site coordination & supervision', 'Custom furniture & installation', 'Final finishing & handover'],
+  },
+] as const
+
+export const homePrinciples = [
+  {
+    title: 'Personal, never templated',
+    text: 'Every plan starts from your brief and your site, not from a repeated lookbook layout.',
+  },
+  {
+    title: 'Material and detailing',
+    text: 'Finishes, joinery and junctions are specified carefully, because they decide how a room feels up close.',
+  },
+  {
+    title: 'Structured project management',
+    text: 'Clear communication, realistic timelines and transparent budgeting keep decisions visible throughout.',
+  },
+] as const
+
+/** Genuine Journal articles (slugs from src/data/blog). */
+export const homeJournalSlugs = [
+  '10-space-saving-2-bhk-interior-design-ideas',
+  'luxury-villa-interior-design-ideas-for-elegant-living-in-navi-mumbai',
+  'why-turnkey-interior-design-is-the-smart-choice-for-luxury-homes-in-navi-mumbai',
+] as const
+
+export const contactImage = homeImage('residential', 'refined-abode-07')

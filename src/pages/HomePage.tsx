@@ -1,13 +1,11 @@
 import { ClosingChapterSection } from '../components/sections/ClosingChapterSection'
-import { CommercialFeatureSection } from '../components/sections/CommercialFeatureSection'
-import { CraftMaterialsSection } from '../components/sections/CraftMaterialsSection'
+import { FeaturedWorkSection } from '../components/sections/FeaturedWorkSection'
 import { HeroOpeningSection } from '../components/sections/HeroOpeningSection'
+import { JournalPreviewSection } from '../components/sections/JournalPreviewSection'
 import { PhilosophyPauseSection } from '../components/sections/PhilosophyPauseSection'
 import { ProcessNarrativeSection } from '../components/sections/ProcessNarrativeSection'
-import { ResidentialFeatureSection } from '../components/sections/ResidentialFeatureSection'
 import { ServicesEditorialSection } from '../components/sections/ServicesEditorialSection'
 import { WhyTwelveTreesSection } from '../components/sections/WhyTwelveTreesSection'
-import { EditorialPause } from '../components/common/EditorialPause'
 import { useHashScroll } from '../hooks/useHashScroll'
 
 export function HomePage() {
@@ -17,14 +15,11 @@ export function HomePage() {
     <main id="main">
       <HeroOpeningSection />
       <PhilosophyPauseSection />
-      <EditorialPause quote="Material is not decoration — it is how a room remembers." />
-      <ResidentialFeatureSection />
-      <CraftMaterialsSection />
-      <EditorialPause quote="Light first. Then the junction. Then the quiet that follows." />
-      <CommercialFeatureSection />
-      <ProcessNarrativeSection />
       <ServicesEditorialSection />
+      <FeaturedWorkSection />
+      <ProcessNarrativeSection />
       <WhyTwelveTreesSection />
+      <JournalPreviewSection />
       <ClosingChapterSection />
     </main>
   )

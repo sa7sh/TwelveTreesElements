@@ -9,6 +9,9 @@ gsap.registerPlugin(ScrollTrigger)
 
 type Props = {
   src: string
+  /** Optional responsive sources (e.g. portfolio WebP variants). */
+  srcSet?: string
+  sizes?: string
   alt: string
   width: number
   height: number
@@ -30,6 +33,8 @@ const CLIP_SHOWN = 'inset(0 0 0% 0)'
  */
 export function ScrubRevealImage({
   src,
+  srcSet,
+  sizes,
   alt,
   width,
   height,
@@ -104,6 +109,8 @@ export function ScrubRevealImage({
         <img
           ref={imgRef}
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
           alt={alt}
           width={width}
           height={height}

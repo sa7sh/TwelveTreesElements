@@ -1,4 +1,4 @@
-import { SITE } from '../constants/site'
+import { SITE, SOCIAL } from '../constants/site'
 import {
   BLOG_PATH,
   articlePath,
@@ -91,7 +91,7 @@ function organizationNode(): JsonLd {
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    sameAs: ['https://www.instagram.com/twelvetreeselements/'],
+    sameAs: [SOCIAL.instagram, SOCIAL.facebook],
   }
 }
 
@@ -152,14 +152,84 @@ function blogPostingNode(article: Article): JsonLd {
   }
 }
 
+const BUSINESS_ID = `${SITE_URL}/#business`
+
+/** Services as published by the studio (used for the homepage OfferCatalog). */
+const HOME_SERVICES = [
+  'Residential interior design',
+  'Commercial interior design',
+  'Turnkey interior design and execution',
+  'Interior consultancy',
+  'Custom furniture design and execution',
+  'Complete and partial interior projects',
+] as const
+
+/**
+ * The studio as a local professional service. Only published facts: no
+ * opening hours, ratings, price range or coordinates.
+ */
+function businessNode(): JsonLd {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': BUSINESS_ID,
+    name: SITE.name,
+    description:
+      'Interior design studio in Vashi, Navi Mumbai, designing residential and commercial interiors with turnkey execution, interior consultancy and custom furniture.',
+    url: `${SITE_URL}/`,
+    image: absoluteUrl(DEFAULT_OG.path),
+    logo: absoluteUrl(LOGO_PATH),
+    telephone: `+91-${SITE.phone}`,
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe',
+      addressLocality: 'Vashi, Navi Mumbai',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Mumbai' },
+      { '@type': 'City', name: 'Navi Mumbai' },
+    ],
+    parentOrganization: { '@id': ORG_ID },
+    sameAs: [SOCIAL.instagram, SOCIAL.facebook],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Interior design services',
+      itemListElement: HOME_SERVICES.map((name) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name, provider: { '@id': BUSINESS_ID } },
+      })),
+    },
+  }
+}
+
+const HOME_TITLE = `Interior Designers in Mumbai & Navi Mumbai | ${SITE_NAME}`
+const HOME_DESCRIPTION =
+  'Twelve Trees Elements designs residential and commercial interiors in Mumbai and Navi Mumbai, offering turnkey execution, consultancy and custom furniture.'
+
 const HOME_SEO: SeoData = {
-  title: `${SITE_NAME} | Luxury Interiors, Mumbai & Navi Mumbai`,
-  description:
-    'Luxury residential and commercial interiors in Mumbai and Navi Mumbai, composed through honest materials, thoughtful detail and exacting craft.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   canonicalPath: '/',
   type: 'website',
   image: DEFAULT_OG,
-  jsonLd: graph(organizationNode(), websiteNode()),
+  jsonLd: graph(organizationNode(), websiteNode(), businessNode(), {
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/#webpage`,
+    url: `${SITE_URL}/`,
+    name: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': BUSINESS_ID },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(DEFAULT_OG.path),
+      width: DEFAULT_OG.width,
+      height: DEFAULT_OG.height,
+    },
+  }),
 }
 
 const WORK_SEO: SeoData = {

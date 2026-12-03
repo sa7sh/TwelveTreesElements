@@ -43,9 +43,19 @@ REDACT = {
     ],
 }
 
-# Optional curated subset per category (image slugs). Categories not listed
-# publish every image in their folder. Slugs keep their folder numbering, so
-# alt text in categories.ts stays aligned when the selection changes.
+# Privacy: flat numbers on patterned walls are covered with a clean patch of the
+# same wall, shifted vertically by `dy` px so vertical panel grooves stay aligned.
+CLONE = {
+    'THE  ELEMENTAL RESIDENCE/WhatsApp Image 2024-07-21 at 2.06.14 AM (1) (1).jpeg': [
+        ((1555, 1305, 1990, 1478), -300),  # numerals
+        ((1505, 1486, 1990, 1615), 300),   # their shadow below the rail
+    ],
+}
+
+# Optional curated subset per category (image slugs) shown in the page's main
+# gallery and its JSON-LD. Every image is still exported (project showcases use
+# them all); the manifest marks the curated ones with `gallery: true`. Slugs
+# keep their folder numbering, so alt text in categories.ts stays aligned.
 SELECTION = {
     'residential': [
         'elemental-residence-01',  # bedroom, blue headboard + study desk
@@ -90,6 +100,15 @@ def redact(im, regions):
     return im
 
 
+def clone(im, patches, feather=6):
+    for (x0, y0, x1, y1), dy in patches:
+        patch = im.crop((x0, y0 + dy, x1, y1 + dy))
+        mask = Image.new('L', patch.size, 0)
+        mask.paste(255, (feather, feather, patch.width - feather, patch.height - feather))
+        im.paste(patch, (x0, y0), mask.filter(ImageFilter.GaussianBlur(feather / 2)))
+    return im
+
+
 def crop_ratio(im, ratio):
     w, h = im.size
     if w / h > ratio:
@@ -119,6 +138,8 @@ def load(folder, rel):
     im = ImageOps.exif_transpose(Image.open(os.path.join(folder, rel))).convert('RGB')
     if rel in REDACT:
         im = redact(im, REDACT[rel])
+    if rel in CLONE:
+        im = clone(im, CLONE[rel])
     return im
 
 
@@ -137,8 +158,7 @@ def main():
             pslug = slugify(project) if project else cat
             counters[pslug] = counters.get(pslug, 0) + 1
             slug = f'{pslug}-{counters[pslug]:02d}'
-            if cat in SELECTION and slug not in SELECTION[cat]:
-                continue
+            in_gallery = cat not in SELECTION or slug in SELECTION[cat]
             im = load(folder, rel)
             made = []
             for w in WIDTHS:
@@ -158,6 +178,7 @@ def main():
                 'widths': [w for w, _ in made],
                 'width': made[-1][0],
                 'height': made[-1][1],
+                'gallery': in_gallery,
             })
             print(cat, slug, made)
             if rel == OG_SOURCE.get(cat):

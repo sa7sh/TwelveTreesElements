@@ -2,35 +2,15 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FolioLabel } from '../common/FolioLabel'
+import { TextLink } from '../common/TextLink'
 import { SectionShell } from '../layout/SectionShell'
 import { motion } from '../../constants/motion'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useReveal } from '../../hooks/useReveal'
+import { homeProcess } from '../../data/home'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const beats = [
-  {
-    title: 'Listening',
-    copy: 'We begin with the life the space needs to hold—its rituals, ambitions, constraints, and quiet details.',
-  },
-  {
-    title: 'Shaping',
-    copy: 'A clear spatial idea emerges from those conversations, giving every later decision a reason.',
-  },
-  {
-    title: 'Refining',
-    copy: 'Plans, materials, light, and proportion are resolved together until the whole feels inevitable.',
-  },
-  {
-    title: 'Making',
-    copy: 'Design intent stays close to the site, with careful coordination and attention at every junction.',
-  },
-  {
-    title: 'Delivering',
-    copy: 'The final space is handed over with clarity, considered down to the way it will be lived in.',
-  },
-] as const
 
 export function ProcessNarrativeSection() {
   const introRef = useReveal<HTMLDivElement>({ preset: 'editorial' })
@@ -97,30 +77,32 @@ export function ProcessNarrativeSection() {
     >
       <SectionShell width="wide" as="div">
         <div className="lg:grid lg:grid-cols-12 lg:gap-s8">
-          <div ref={introRef} className="lg:col-span-4">
+          <div ref={introRef} className="lg:sticky lg:top-s10 lg:col-span-4 lg:self-start">
             <FolioLabel mark data-reveal-item>
-              How a project unfolds
+              How we work
             </FolioLabel>
             <h2
               id="process-heading"
               data-reveal-item
-              className="mt-s4 max-w-[12ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
+              className="mt-s4 max-w-[14ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
             >
-              Carried carefully, from first thought to final detail.
+              Three stages, from first conversation to finished space.
             </h2>
             <p
               data-reveal-item
-              className="mt-s6 max-w-[34ch] font-sans text-body-sm leading-relaxed text-ink-muted"
+              className="mt-s5 max-w-[38ch] font-sans text-body-sm leading-relaxed text-ink-muted"
             >
-              The process is collaborative and calm: enough structure to keep
-              the work clear, enough openness for the right idea to emerge.
+              A clear process that lets you see the space before it is built.
             </p>
+            <div data-reveal-item className="mt-s4">
+              <TextLink href="#contact">Discuss your project</TextLink>
+            </div>
           </div>
 
           <div
             ref={trackRef}
             data-process-track
-            className="relative mt-s9 lg:col-span-7 lg:col-start-6 lg:mt-0"
+            className="relative mt-s7 lg:col-span-7 lg:col-start-6 lg:mt-0"
           >
             <div
               ref={lineRef}
@@ -130,35 +112,45 @@ export function ProcessNarrativeSection() {
             />
 
             <div className="md:pl-s7">
-              {beats.map((beat, index) => {
-                const numeral = String(index + 1).padStart(2, '0')
-                return (
-                  <article
-                    key={beat.title}
-                    ref={(node) => {
-                      stepRefs.current[index] = node
-                    }}
-                    className={`list-row-interactive border-line-bronze px-s3 will-change-transform md:grid md:grid-cols-5 md:gap-s6 md:px-s4 ${
-                      index === 0 ? 'border-y' : 'border-b'
-                    } py-s8`}
-                  >
-                    <div className="md:col-span-2">
-                      <span
-                        aria-hidden
-                        className="font-display text-numeral italic text-accent"
-                      >
-                        {numeral}
-                      </span>
-                      <h3 className="mt-s3 font-display text-display-m font-medium leading-tight text-ink">
-                        {beat.title}
-                      </h3>
-                    </div>
-                    <p className="mt-s4 max-w-[42ch] font-sans text-body-sm leading-relaxed text-ink-muted md:col-span-3 md:mt-s2">
-                      {beat.copy}
+              {homeProcess.map((stage, index) => (
+                <article
+                  key={stage.title}
+                  ref={(node) => {
+                    stepRefs.current[index] = node
+                  }}
+                  className={`list-row-interactive border-line-bronze px-s3 py-s6 will-change-transform md:grid md:grid-cols-5 md:gap-s6 md:px-s4 lg:py-s7 ${
+                    index === 0 ? 'border-y' : 'border-b'
+                  }`}
+                >
+                  <div className="md:col-span-2">
+                    <span
+                      aria-hidden
+                      className="font-display text-numeral italic text-accent"
+                    >
+                      {stage.index}
+                    </span>
+                    <h3 className="mt-s2 font-display text-display-m font-medium leading-tight text-ink">
+                      {stage.title}
+                    </h3>
+                  </div>
+                  <div className="mt-s3 md:col-span-3 md:mt-s2">
+                    <p className="max-w-[46ch] font-sans text-body-sm leading-relaxed text-ink-muted">
+                      {stage.text}
                     </p>
-                  </article>
-                )
-              })}
+                    <ul className="mt-s4 list-none space-y-s1 p-0">
+                      {stage.steps.map((step) => (
+                        <li
+                          key={step}
+                          className="flex items-center gap-s2 font-sans text-caption tracking-[0.02em] text-ink"
+                        >
+                          <span aria-hidden className="h-px w-3 bg-accent" />
+                          {step}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>

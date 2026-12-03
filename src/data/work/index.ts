@@ -1,8 +1,14 @@
 import manifest from './manifest.generated.json'
 import { workCategoryContent } from './categories'
-import type { WorkCategory, WorkCategoryContent, WorkCategorySlug, WorkImage } from './types'
+import type {
+  WorkCategory,
+  WorkCategoryContent,
+  WorkCategorySlug,
+  WorkImage,
+  WorkProject,
+} from './types'
 
-export type { WorkCategory, WorkCategorySlug, WorkImage } from './types'
+export type { WorkCategory, WorkCategorySlug, WorkImage, WorkProject } from './types'
 
 export const WORK_PATH = '/work'
 export const WORK_IMAGE_BASE = '/images/work'
@@ -10,9 +16,12 @@ export const WORK_IMAGE_BASE = '/images/work'
 type ManifestEntry = {
   slug: string
   project: string | null
+  source: string
   widths: number[]
   width: number
   height: number
+  /** In the category's curated main gallery (absent = yes). */
+  gallery?: boolean
 }
 
 const generated = manifest as Record<WorkCategorySlug, ManifestEntry[]>
@@ -32,9 +41,57 @@ function toImage(content: WorkCategoryContent, entry: ManifestEntry): WorkImage 
   }
 }
 
+/**
+ * Natural filename order: standalone numbers ("(11)", "10.31.45") compare
+ * numerically, so "(2)" sorts before "(11)". Digits touching letters, as in
+ * hash-style names ("07ff2e74"), stay plain text, as does everything else
+ * (code-point order, matching the export script's slug numbering).
+ */
+const NUMBER_TOKEN = /((?<![a-z\d])\d+(?![a-z\d]))/i
+
+function naturalOrder(a: string, b: string) {
+  const pa = a.split(NUMBER_TOKEN)
+  const pb = b.split(NUMBER_TOKEN)
+  for (let i = 0; i < Math.min(pa.length, pb.length); i++) {
+    if (pa[i] === pb[i]) continue
+    // split() with a capture group puts number tokens at odd indexes.
+    if (i % 2 === 1) return Number(pa[i]) - Number(pb[i]) || (pa[i] < pb[i] ? -1 : 1)
+    return pa[i] < pb[i] ? -1 : 1
+  }
+  return pa.length - pb.length
+}
+
+/** Every image of each named project folder, as its own gallery. */
+function buildShowcase(
+  content: WorkCategoryContent,
+  entries: readonly ManifestEntry[],
+): WorkCategory['showcase'] {
+  if (!content.showcase || !content.projects) return undefined
+  const { covers, ...copy } = content.showcase
+  const projects = Object.entries(content.projects)
+    .filter(([, display]) => display !== null)
+    .map(([folder]): WorkProject | null => {
+      const name = folder.replace(/\s+/g, ' ').trim()
+      const images = entries
+        .filter((e) => e.project === folder.trim())
+        .sort((a, b) => naturalOrder(a.source, b.source))
+        .map((e) => ({ ...toImage(content, e), project: name }))
+      if (!images.length) return null
+      return {
+        id: images[0].slug.replace(/-\d+$/, ''),
+        name,
+        images,
+        cover: images.find((img) => img.slug === covers?.[folder]) ?? images[0],
+      }
+    })
+    .filter((p): p is WorkProject => p !== null)
+  return projects.length ? { ...copy, projects } : undefined
+}
+
 function build(content: WorkCategoryContent): WorkCategory {
   // Image count and order come from the generated manifest (the folder contents).
-  const images = (generated[content.slug] ?? []).map((e) => toImage(content, e))
+  const entries = generated[content.slug] ?? []
+  const images = entries.filter((e) => e.gallery !== false).map((e) => toImage(content, e))
   const bySlug = new Map(images.map((img) => [img.slug, img]))
   const hero = bySlug.get(content.heroImage) ?? images[0]
   const preview = content.previewImages
@@ -49,6 +106,7 @@ function build(content: WorkCategoryContent): WorkCategory {
     images,
     hero,
     preview: previewFilled,
+    showcase: buildShowcase(content, entries),
   }
 }
 

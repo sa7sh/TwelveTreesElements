@@ -2,8 +2,8 @@
  * Build-time prerender for crawlable Blog pages.
  *
  * Runs after `vite build` (client → dist/) and `vite build --ssr` (→ dist-ssr/).
- *  - /blog, every /blog/:slug and every /work/:category → full HTML body + route head (hydrated on load)
- *  - /  and /work                 → route head only (body still client-rendered)
+ *  - /, /blog, every /blog/:slug and every /work/:category → full HTML body + route head (hydrated on load)
+ *  - /work                        → route head only (body still client-rendered)
  *  - 404.html                     → prerendered "article not found" (noindex)
  *  - sitemap.xml, robots.txt      → generated from the same article data
  *
@@ -49,7 +49,7 @@ function outFiles(path) {
 }
 
 const fullRender = (path) =>
-  path === '/blog' || path.startsWith('/blog/') || path.startsWith('/work/')
+  path === '/' || path === '/blog' || path.startsWith('/blog/') || path.startsWith('/work/')
 
 console.log(`Prerendering (site: ${server.SITE_URL}, indexable: ${server.ALLOW_INDEXING})`)
 

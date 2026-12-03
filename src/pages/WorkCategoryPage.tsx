@@ -3,6 +3,7 @@ import { FolioLabel } from '../components/common/FolioLabel'
 import { TextLink } from '../components/common/TextLink'
 import { SectionShell } from '../components/layout/SectionShell'
 import { PortfolioGallery } from '../components/work/PortfolioGallery'
+import { ProjectShowcase } from '../components/work/ProjectShowcase'
 import { RelatedWorkCategories } from '../components/work/RelatedWorkCategories'
 import { WorkContactCta } from '../components/work/WorkContactCta'
 import { WorkPicture } from '../components/work/WorkPicture'
@@ -138,6 +139,31 @@ export function WorkCategoryPage({ category }: Props) {
           </ol>
         </div>
       </SectionShell>
+
+      {/* Project showcase: one explorable gallery per project folder */}
+      {category.showcase ? (
+        <SectionShell
+          width="wide"
+          className="mt-s9 lg:mt-s10"
+          ariaLabelledby={`${id}-projects`}
+        >
+          <div className="mb-s7 flex flex-col gap-s3 md:flex-row md:items-end md:justify-between md:gap-s8">
+            <div>
+              <FolioLabel mark>{category.showcase.label}</FolioLabel>
+              <h2
+                id={`${id}-projects`}
+                className="mt-s4 font-display text-display-l leading-[1.1] font-medium tracking-[-0.015em] text-ink"
+              >
+                {category.showcase.heading}
+              </h2>
+            </div>
+            <p className="max-w-[44ch] font-sans text-body-sm leading-relaxed text-ink-muted">
+              {category.showcase.intro}
+            </p>
+          </div>
+          <ProjectShowcase projects={category.showcase.projects} idPrefix={id} />
+        </SectionShell>
+      ) : null}
 
       {/* Scope + journal links */}
       <SectionShell width="wide" className="mt-s9 lg:mt-s10" ariaLabelledby={`${id}-scope`}>

@@ -56,6 +56,17 @@ export type WorkCategoryContent = {
   alts: Readonly<Record<string, string>>
   /** Source folder name → display name. `null` hides an unnamed folder. */
   projects?: Readonly<Record<string, string | null>>
+  /**
+   * Optional per-project showcase: every image of each folder listed in
+   * `projects`, shown as its own explorable gallery. Projects appear in the
+   * order of `projects`; `covers` maps a source folder to its cover image slug.
+   */
+  showcase?: {
+    label: string
+    heading: string
+    intro: string
+    covers?: Readonly<Record<string, string>>
+  }
   /** Short descriptions used on cross-links from the other two pages. */
   teaser: string
   /** Descriptive anchor text for links to this page. */
@@ -67,8 +78,22 @@ export type WorkCategoryContent = {
   journal: readonly string[]
 }
 
-export type WorkCategory = Omit<WorkCategoryContent, 'heroImage' | 'previewImages'> & {
+/** One project folder: all of its images, in natural filename order. */
+export type WorkProject = {
+  /** Stable id derived from the folder (`elemental-residence`). */
+  id: string
+  /** Folder name as supplied, whitespace normalised (`THE ELEMENTAL RESIDENCE`). */
+  name: string
+  images: readonly WorkImage[]
+  cover: WorkImage
+}
+
+export type WorkCategory = Omit<WorkCategoryContent, 'heroImage' | 'previewImages' | 'showcase'> & {
+  /** Curated images for the main gallery (and its JSON-LD). */
   images: readonly WorkImage[]
   hero: WorkImage
   preview: readonly WorkImage[]
+  showcase?: Omit<NonNullable<WorkCategoryContent['showcase']>, 'covers'> & {
+    projects: readonly WorkProject[]
+  }
 }

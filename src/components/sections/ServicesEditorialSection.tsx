@@ -1,66 +1,67 @@
 import { FolioLabel } from '../common/FolioLabel'
+import { TextLink } from '../common/TextLink'
 import { SectionShell } from '../layout/SectionShell'
-import { services } from '../../data/home'
+import { serviceModes } from '../../data/home'
 import { useReveal } from '../../hooks/useReveal'
 
+/** Services: the four ways clients can engage the studio, in the editorial list rhythm. */
 export function ServicesEditorialSection() {
-  const ref = useReveal<HTMLDivElement>({ preset: 'quiet' })
+  const introRef = useReveal<HTMLDivElement>({ preset: 'quiet' })
+  const modesRef = useReveal<HTMLDivElement>({ preset: 'quiet' })
 
   return (
-    <SectionShell
+    <section
       id="services"
-      ariaLabelledby="services-heading"
-      width="wide"
-      className="py-s8 lg:py-s9"
+      aria-labelledby="services-heading"
+      className="section-accent-wash py-s8 lg:py-s9"
     >
-      <div ref={ref}>
-        <div className="lg:grid lg:grid-cols-12 lg:gap-s8">
-          <FolioLabel data-reveal-item className="lg:col-span-3">
-            Ways to work together
-          </FolioLabel>
-          <div className="mt-s5 lg:col-span-7 lg:col-start-5 lg:mt-0">
+      <SectionShell width="wide" as="div">
+        <div ref={introRef} className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-s8">
+          <div className="lg:col-span-7">
+            <FolioLabel mark data-reveal-item>
+              Services
+            </FolioLabel>
             <h2
               id="services-heading"
               data-reveal-item
-              className="max-w-[15ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
+              className="mt-s4 max-w-[20ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
             >
-              A considered engagement for every scale of interior.
+              Interior design for homes and businesses, from concept to completion.
             </h2>
-            <p
-              data-reveal-item
-              className="mt-s6 max-w-[48ch] font-sans text-body leading-relaxed text-ink-muted"
-            >
-              From a complete environment to one defining room or object, each
-              commission receives the same design discipline and care in making.
-            </p>
           </div>
         </div>
 
-        <div className="mt-s9 border-t border-line">
-          {services.map((offer) => (
-            <article
-              key={offer.index}
-              data-reveal-item
-              className="list-row-interactive border-b border-line px-s3 py-s8 lg:grid lg:grid-cols-12 lg:gap-s8 lg:px-s4"
-            >
-              <div className="lg:col-span-4">
-                <span
-                  aria-hidden
-                  className="font-display text-numeral italic text-accent"
-                >
-                  {offer.index}
-                </span>
-                <h3 className="mt-s3 max-w-[18ch] font-display text-display-m font-medium leading-tight text-ink">
-                  {offer.editorialTitle}
-                </h3>
-              </div>
-              <p className="mt-s5 max-w-[48ch] font-sans text-body leading-relaxed text-ink-muted lg:col-span-5 lg:col-start-6 lg:mt-s2">
-                {offer.editorialDefinition}
-              </p>
-            </article>
-          ))}
+        <div ref={modesRef} className="mt-s7 lg:mt-s8">
+          <div className="border-t border-line-bronze">
+            {serviceModes.map((mode) => (
+              <article
+                key={mode.index}
+                data-reveal-item
+                className="list-row-interactive border-b border-line-bronze px-s3 py-s6 lg:grid lg:grid-cols-12 lg:gap-s7 lg:px-s4"
+              >
+                <div className="lg:col-span-4">
+                  <span aria-hidden className="font-display text-index italic text-accent">
+                    {mode.index}
+                  </span>
+                  <h3 className="mt-s2 max-w-[20ch] font-display text-title font-medium leading-snug text-ink lg:text-display-m lg:leading-tight">
+                    {mode.title}
+                  </h3>
+                </div>
+                <div className="mt-s3 lg:col-span-8 lg:mt-s1">
+                  <p className="max-w-[60ch] font-sans text-body-sm leading-relaxed text-ink-muted lg:text-body">
+                    {mode.text}
+                  </p>
+                  {'href' in mode ? (
+                    <div className="mt-s2">
+                      <TextLink href={mode.href}>{mode.linkLabel}</TextLink>
+                    </div>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </SectionShell>
+      </SectionShell>
+    </section>
   )
 }
