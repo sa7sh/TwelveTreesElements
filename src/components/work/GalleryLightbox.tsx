@@ -123,7 +123,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
     >
       <div className="flex h-full flex-col">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-s4 px-s4 pt-s3 pb-s2 md:px-s6 md:pt-s4">
+        <div className="flex items-center justify-between gap-s4 px-s4 pt-s3 pb-s2 md:px-s6 md:pt-s4 short:py-0">
           <p className="font-sans text-caption tracking-[0.08em] text-white/70 tabular-nums">
             <span className="text-white">{pad(index + 1)}</span>
             <span aria-hidden="true"> / </span>
@@ -144,7 +144,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
 
         {/* Stage: clicking the empty area around the image closes the viewer. */}
         <div
-          className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center px-s4 md:px-s10"
+          className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center px-s4 md:px-s10 short:px-s9"
           onClick={(event) => {
             if (event.target === event.currentTarget) onClose()
           }}
@@ -178,7 +178,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous image"
-                className={`${navButton} absolute top-1/2 left-s3 hidden -translate-y-1/2 md:flex lg:left-s6`}
+                className={`${navButton} absolute top-1/2 left-s3 hidden -translate-y-1/2 md:flex short:flex lg:left-s6`}
               >
                 <Chevron dir="left" />
               </button>
@@ -186,7 +186,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next image"
-                className={`${navButton} absolute top-1/2 right-s3 hidden -translate-y-1/2 md:flex lg:right-s6`}
+                className={`${navButton} absolute top-1/2 right-s3 hidden -translate-y-1/2 md:flex short:flex lg:right-s6`}
               >
                 <Chevron dir="right" />
               </button>
@@ -197,7 +197,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
         {/* Bottom: mobile controls + thumbnails */}
         <div className="shrink-0 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
           {total > 1 ? (
-            <div className="flex items-center justify-center gap-s6 pt-s3 md:hidden">
+            <div className="flex items-center justify-center gap-s6 pt-s3 md:hidden short:hidden">
               <button type="button" onClick={() => go(-1)} aria-label="Previous image" className={navButton}>
                 <Chevron dir="left" />
               </button>
@@ -209,7 +209,7 @@ export function GalleryLightbox({ images, index, label, onIndexChange, onClose }
           <ol
             ref={thumbsRef}
             aria-label="All images"
-            className="mx-auto mt-s3 flex max-w-full list-none gap-s2 overflow-x-auto px-s4 pb-s1 [scrollbar-width:none] md:px-s6"
+            className="mx-auto mt-s3 flex max-w-full list-none gap-s2 overflow-x-auto px-s4 pb-s1 [scrollbar-width:none] md:px-s6 short:hidden"
           >
             {images.map((thumb, i) => (
               <li key={thumb.slug} className="shrink-0">

@@ -1,16 +1,16 @@
-import type { FeaturedProject } from '../../data/projects'
+import { projectSrcSet, type FeaturedProject } from '../../data/projects'
 import { TiltMedia } from '../common/TiltMedia'
 
 const plateClass: Record<string, string> = {
-  A: 'aspect-[4/5] w-full min-h-[60vh] lg:aspect-auto lg:w-[85%] lg:min-h-[75vh]',
-  B: 'aspect-[4/5] w-full min-h-[50vh] lg:ml-auto lg:aspect-auto lg:w-[75%] lg:min-h-[60vh]',
-  C: 'aspect-[4/5] w-full min-h-[50vh] lg:aspect-auto lg:w-[80%] lg:min-h-[65vh]',
+  A: 'aspect-[4/5] w-full md:aspect-[3/2] lg:aspect-auto lg:w-[85%] lg:min-h-[75vh]',
+  B: 'aspect-[4/5] w-full lg:ml-auto lg:aspect-auto lg:w-[75%] lg:min-h-[60vh]',
+  C: 'aspect-[4/5] w-full lg:aspect-auto lg:w-[80%] lg:min-h-[65vh]',
 }
 
 const exhibitGap: Record<string, string> = {
-  a: '',
-  b: 'mt-s9 lg:mt-s10',
-  c: 'mt-s9',
+  a: 'md:col-span-2',
+  b: 'mt-s8 md:mt-0 lg:mt-s10',
+  c: 'mt-s8 md:mt-0 lg:mt-s9',
 }
 
 type Props = {
@@ -31,10 +31,13 @@ export function ProjectExhibit({
       <TiltMedia className={`overflow-hidden ${plateClass[project.role]}`}>
         <img
           src={project.image}
+          srcSet={projectSrcSet[project.id]}
+          sizes="(min-width: 1440px) 1120px, (min-width: 1024px) 80vw, 100vw"
           alt={project.alt}
-          width={1600}
-          height={2000}
+          width={project.width}
+          height={project.height}
           loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className="img-cover"
         />

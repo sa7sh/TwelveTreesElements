@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* A phone held sideways: little height, so chrome and the opening go compact. */
+@custom-variant short (@media (max-height: 30rem) and (orientation: landscape));
+
 @theme {
   --font-display: "Newsreader", ui-serif, Georgia, serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
@@ -38,10 +41,11 @@
 
   --shadow-soft: 0 1px 2px rgb(28 27 25 / 0.06);
 
+  /* Phone sizes. Tablet and desktop step up in the media queries below. */
   --text-display-xl: 2.5rem;
   /* One graphic-scale exception (Why headline); not a new baseline */
   --text-display-hero: 2.75rem;
-  --text-display-l: 2rem;
+  --text-display-l: 2.25rem;
   --text-display-m: 1.75rem;
   --text-title: 1.25rem;
   --text-body: 1rem;
@@ -51,8 +55,30 @@
   --text-numeral: 2.75rem;
 }
 
+/* On :root, not in @theme: Tailwind ignores a media query around @theme and would
+   apply the desktop sizes everywhere. */
+@media (max-width: 22.5rem) {
+  :root {
+    --text-display-xl: 2.25rem;
+    --text-display-l: 2rem;
+    --text-display-m: 1.625rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-display-xl: 3.25rem;
+    --text-display-hero: 4rem;
+    --text-display-l: 2.625rem;
+    --text-display-m: 2rem;
+    --text-title: 1.375rem;
+    --text-body: 1.0625rem;
+    --text-numeral: 3rem;
+  }
+}
+
 @media (min-width: 1024px) {
-  @theme {
+  :root {
     --text-display-xl: 4.5rem;
     --text-display-hero: 5.75rem;
     --text-display-l: 3rem;
@@ -66,7 +92,7 @@
 }
 
 @media (min-width: 1280px) {
-  @theme {
+  :root {
     --text-display-hero: 6.25rem;
   }
 }
@@ -208,6 +234,27 @@ body {
 }
 
 /* Mobile bottom-nav clearance (C02) */
+/* A band of light that sweeps across the button on hover or keyboard focus. */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.btn-shine:is(:hover, :focus-visible)::after {
+  transform: translateX(100%);
+  transition: transform 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after {
+    display: none;
+  }
+}
+
 .pb-nav-safe {
   padding-bottom: calc(
     var(--spacing-s8) + var(--nav-bottom-height) + env(safe-area-inset-bottom, 0px)
@@ -226,6 +273,45 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+/* Estimate calculator: each question eases in */
+@media (prefers-reduced-motion: no-preference) {
+  .step-in {
+    animation: step-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Client words: a strip that keeps moving. Reduced motion scrolls it by hand. */
+.marquee {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee {
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    animation: marquee linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Work gallery viewer */
@@ -267,4 +353,24 @@ body {
     opacity 180ms ease,
     transform 180ms ease,
     visibility 0s;
+}
+
+/* Hero button: a band of light crosses it shortly after load, twice, then rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.32) 50%, transparent 65%);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: hero-cta-sheen 2.6s ease-in-out 1.2s 2;
+  }
+}
+
+@keyframes hero-cta-sheen {
+  50%,
+  100% {
+    transform: translateX(100%);
+  }
 }

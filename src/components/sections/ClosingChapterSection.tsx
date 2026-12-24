@@ -21,37 +21,28 @@ export function ClosingChapterSection() {
   const ref = useReveal<HTMLDivElement>({ preset: 'quiet' })
   const [status, setStatus] = useState<ContactStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const submitting = status === 'submitting'
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (status === 'submitting') return
+    if (submitting) return
 
     const form = event.currentTarget
-    if (!form.checkValidity()) {
-      form.reportValidity()
-      return
-    }
-
     setStatus('submitting')
-    setErrorMessage('')
 
-    try {
-      const result = await submitContact(readContactPayload(form))
-      if (!result.ok) {
-        setStatus('error')
-        setErrorMessage(result.error ?? CONTACT_FALLBACK_ERROR)
-        return
-      }
-
+    const result = await submitContact(readContactPayload(form)).catch(() => ({
+      ok: false,
+      error: CONTACT_FALLBACK_ERROR,
+    }))
+    if (result.ok) {
       form.reset()
       setStatus('success')
-    } catch {
-      setStatus('error')
-      setErrorMessage(CONTACT_FALLBACK_ERROR)
+      return
     }
+    setErrorMessage(result.error ?? CONTACT_FALLBACK_ERROR)
+    setStatus('error')
   }
 
-  const submitting = status === 'submitting'
   return (
     <SectionShell
       id="contact"
@@ -80,9 +71,7 @@ export function ClosingChapterSection() {
             data-reveal-item
             className="lg:col-span-6"
             onSubmit={onSubmit}
-            onInput={() => {
-              setStatus((current) => (current === 'submitting' ? current : 'idle'))
-            }}
+            onInput={() => setStatus((current) => (current === 'submitting' ? current : 'idle'))}
           >
             <div className="grid gap-s6 md:grid-cols-2">
               <FormField
@@ -167,7 +156,15 @@ export function ClosingChapterSection() {
                 </div>
               </div>
               <address className="mt-s4 max-w-[30ch] font-sans text-caption leading-relaxed text-ink-subtle not-italic">
-                {SITE.address}
+                <a
+                  href={SITE.mapHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  {SITE.address}
+                  <span className="sr-only"> (opens Google Maps)</span>
+                </a>
               </address>
             </div>
           </aside>

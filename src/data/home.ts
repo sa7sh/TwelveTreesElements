@@ -156,7 +156,7 @@ export const homeHero = {
     { label: 'Residential', text: 'Homes, apartments and villas' },
     { label: 'Commercial', text: 'Offices, restaurants, bars and salons' },
     { label: 'Engagement', text: 'Turnkey, consultancy, complete or partial' },
-    { label: 'Studio', text: 'Vashi, serving Mumbai and Navi Mumbai' },
+    { label: 'Studio', text: 'Vashi, serving Navi Mumbai and Mumbai' },
   ],
 } as const
 
@@ -178,30 +178,6 @@ export const studioValues = [
   },
 ] as const
 
-export const serviceModes = [
-  {
-    index: '01',
-    title: 'Turnkey Design & Execution',
-    text: 'One studio from start to finish. We design your space, then manage and build it, so the finished room matches the design.',
-  },
-  {
-    index: '02',
-    title: 'Interior Consultancy',
-    text: 'For clients building with their own team. We provide layouts, design concepts and material guidance, and can support you on site when needed.',
-  },
-  {
-    index: '03',
-    title: 'Custom Furniture Design & Execution',
-    text: 'Furniture and carpentry designed for your room and made to measure, so the size, finish and function suit the space.',
-    href: workPath('bespoke-furniture'),
-    linkLabel: 'See bespoke furniture',
-  },
-  {
-    index: '04',
-    title: 'Complete or Partial Projects',
-    text: 'Work with us on a whole home or office, or on just one room or area, such as a kitchen, bedroom, workspace or reception. We can join at any stage of your project.',
-  },
-] as const
 
 export type HomeProjectTile = {
   category: 'Residential' | 'Commercial'
@@ -233,7 +209,7 @@ export const featuredWork = {
   ),
   commercial: [
     tile('Commercial', 'commercial', 'The Art of Pouring Resto-Bar', 'art-of-pouring-resto-bar-02'),
-    tile('Commercial', 'commercial', 'Salon interior', 'site-2-04'),
+    tile('Commercial', 'commercial', 'Salon interior', 'salon-interior-04'),
   ],
 } as const
 

@@ -3,6 +3,8 @@ export type WorkImage = {
   /** `<project>-<nn>`; files are `<slug>-<w>.webp`. */
   slug: string
   category: WorkCategorySlug
+  /** Public folder, when it is not `/images/work/<category>`. */
+  base?: string
   /** Widths that exist on disk. Largest is the full-size variant. */
   widths: readonly number[]
   /** Intrinsic size of the largest width (aspect ratio / CLS). */

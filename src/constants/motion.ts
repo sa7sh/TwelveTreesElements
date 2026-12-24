@@ -29,13 +29,9 @@ export const motion = {
   },
   /** ScrollTrigger scrub lag (seconds of catch-up), not boolean true. */
   scrub: {
-    soft: 0.6,
-    medium: 0.85,
-    tight: 0.35,
-  },
-  /** Pin / cinematic scroll distances (viewport units as CSS strings). */
-  pin: {
-    hero: '140vh',
+    soft: 0.25,
+    medium: 0.35,
+    tight: 0.2,
   },
   /** Differential parallax yPercent offsets (subtle depth, not drift). */
   parallax: {
@@ -75,7 +71,7 @@ export const revealPresets: Record<
   },
   gallery: {
     y: motion.amp.present,
-    duration: motion.duration.narrative,
+    duration: motion.duration.medium,
     stagger: motion.stagger.gallery,
     ease: motion.ease.emphasize,
   },

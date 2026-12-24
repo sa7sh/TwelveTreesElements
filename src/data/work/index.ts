@@ -122,7 +122,7 @@ export function getWorkCategory(slug: string) {
 
 export function workImageSrc(image: WorkImage, width?: number) {
   const w = width ?? image.widths[image.widths.length - 1]
-  return `${WORK_IMAGE_BASE}/${image.category}/${image.slug}-${w}.webp`
+  return `${image.base ?? `${WORK_IMAGE_BASE}/${image.category}`}/${image.slug}-${w}.webp`
 }
 
 export function workImageSrcSet(image: WorkImage) {

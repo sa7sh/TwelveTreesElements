@@ -14,7 +14,7 @@ export function WorkPage() {
     <main id="main">
       <SectionShell
         width="wide"
-        className="pt-s10 pb-nav-safe md:pb-s10"
+        className="pt-s8 md:pt-s9 lg:pt-s10 pb-nav-safe md:pb-s10"
         ariaLabelledby="work-heading"
       >
         <div ref={introRef}>
@@ -24,21 +24,21 @@ export function WorkPage() {
             data-reveal-item
             className="mt-s3 font-display text-display-m font-medium text-ink"
           >
-            Selected interiors
+            Selected interior design projects
           </h1>
           <p
             data-reveal-item
             className="mt-s5 max-w-[65ch] font-sans text-body text-ink-muted"
           >
-            Rooms composed with quiet precision — residential and commercial
-            work in Mumbai and Navi Mumbai.
+            Residential and commercial interiors by Twelve Trees Elements, an interior design
+            studio in Navi Mumbai. Choose a category to see complete projects, room by room.
           </p>
           <div data-reveal-item className="mt-s5">
             <WorkCategoryNav />
           </div>
         </div>
 
-        <div ref={galleryRef} className="mt-s8">
+        <div ref={galleryRef} className="mt-s8 md:grid md:grid-cols-2 md:gap-x-s6 md:gap-y-s8 lg:block">
           {featuredProjects.map((project, index) => (
             <ProjectExhibit
               key={project.id}

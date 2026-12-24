@@ -84,7 +84,7 @@ export function ProcessNarrativeSection() {
             <h2
               id="process-heading"
               data-reveal-item
-              className="mt-s4 max-w-[14ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
+              className="mt-s4 max-w-[14ch] font-display text-display-l lg:max-xl:text-[2.5rem] font-medium leading-[1.12] tracking-[-0.015em] text-ink"
             >
               Three stages, from first conversation to finished space.
             </h2>
@@ -92,7 +92,8 @@ export function ProcessNarrativeSection() {
               data-reveal-item
               className="mt-s5 max-w-[38ch] font-sans text-body-sm leading-relaxed text-ink-muted"
             >
-              A clear process that lets you see the space before it is built.
+              A clear process that lets you see the space before it is built, whether we carry
+              out the work or you use your own contractor.
             </p>
             <div data-reveal-item className="mt-s4">
               <TextLink href="#contact">Discuss your project</TextLink>
@@ -102,7 +103,7 @@ export function ProcessNarrativeSection() {
           <div
             ref={trackRef}
             data-process-track
-            className="relative mt-s7 lg:col-span-7 lg:col-start-6 lg:mt-0"
+            className="relative mt-s7 lg:col-span-8 lg:mt-0 xl:col-span-7 xl:col-start-6"
           >
             <div
               ref={lineRef}
@@ -118,11 +119,11 @@ export function ProcessNarrativeSection() {
                   ref={(node) => {
                     stepRefs.current[index] = node
                   }}
-                  className={`list-row-interactive border-line-bronze px-s3 py-s6 will-change-transform md:grid md:grid-cols-5 md:gap-s6 md:px-s4 lg:py-s7 ${
+                  className={`list-row-interactive border-line-bronze px-s3 py-s6 will-change-transform md:grid md:grid-cols-[13.5rem_minmax(0,1fr)] md:gap-s6 md:px-s4 lg:py-s7 ${
                     index === 0 ? 'border-y' : 'border-b'
                   }`}
                 >
-                  <div className="md:col-span-2">
+                  <div>
                     <span
                       aria-hidden
                       className="font-display text-numeral italic text-accent"
@@ -133,7 +134,7 @@ export function ProcessNarrativeSection() {
                       {stage.title}
                     </h3>
                   </div>
-                  <div className="mt-s3 md:col-span-3 md:mt-s2">
+                  <div className="mt-s3 md:mt-s2">
                     <p className="max-w-[46ch] font-sans text-body-sm leading-relaxed text-ink-muted">
                       {stage.text}
                     </p>

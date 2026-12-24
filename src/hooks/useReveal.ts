@@ -10,6 +10,15 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/**
+ * Path of a page that arrived as prerendered HTML. Its opening content is
+ * already on screen, so hiding it just to fade it in again would only delay it.
+ */
+const prerenderedPath =
+  typeof document !== 'undefined' && document.getElementById('root')?.hasChildNodes()
+    ? window.location.pathname
+    : null
+
 type Options = {
   preset?: RevealPreset
   y?: number
@@ -42,6 +51,14 @@ export function useReveal<T extends HTMLElement>(options: Options = {}) {
         y: 0,
       })
       gsap.set(el, { clearProps: 'all', opacity: 1, y: 0 })
+      return
+    }
+
+    if (
+      window.location.pathname === prerenderedPath &&
+      window.scrollY === 0 &&
+      el.getBoundingClientRect().top < window.innerHeight * 0.85
+    ) {
       return
     }
 

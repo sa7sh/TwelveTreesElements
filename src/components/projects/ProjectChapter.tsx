@@ -39,7 +39,7 @@ function ProjectMeta({
         {project.title}
       </Heading>
       <p className="mt-s2 font-sans text-body-sm text-ink-subtle">
-        {project.location}
+        {project.meta}
       </p>
     </div>
   )

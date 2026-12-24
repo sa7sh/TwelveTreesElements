@@ -248,29 +248,20 @@ export function SiteHeader() {
         className={`${pathname === '/' ? 'fixed inset-x-0' : 'sticky'} top-0 z-[60] transition-colors duration-300 ${
           overOpening
             ? 'bg-transparent'
-            : 'border-b border-line/70 bg-bg/95 shadow-soft backdrop-blur-sm'
+            : 'border-b border-line/70 bg-bg shadow-soft'
         }`}
       >
         {pathname === '/' ? (
-          // Frosted glass over the hero photo. Same box as the hero stage so the
-          // glass never tints the cream page margins. Fades out once scrolled.
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="mx-auto h-full max-w-[100rem] px-s5 md:px-s7 lg:px-s8">
-              <div
-                className={`h-full border-b border-white/15 bg-[rgb(28_27_25/0.2)] backdrop-blur-[14px] backdrop-saturate-150 transition-opacity duration-300 motion-reduce:transition-none ${
-                  overOpening ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            </div>
-          </div>
+          // Frosted glass over the full-bleed hero photo. Fades out once scrolled.
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 border-b border-white/15 bg-[rgb(28_27_25/0.2)] backdrop-blur-[14px] backdrop-saturate-150 transition-[opacity,visibility] duration-300 motion-reduce:transition-none ${
+              overOpening ? 'opacity-100' : 'invisible opacity-0'
+            }`}
+          />
         ) : null}
         <div
-          className={`relative mx-auto flex max-w-[90rem] items-center justify-between py-s3 ${
-            // Home: inset an extra 1–1.5rem so content sits inside the glass panel.
-            pathname === '/'
-              ? 'px-[2.5rem] md:px-[4.25rem] lg:px-[5.5rem]'
-              : 'px-s5 md:px-s7 lg:px-s8'
-          }`}
+          className="relative mx-auto flex max-w-[90rem] items-center justify-between px-s5 py-s3 md:px-s7 lg:px-s8 short:py-s1"
         >
           <AppLink
             to="/"
@@ -281,7 +272,7 @@ export function SiteHeader() {
           >
             <BrandLogo
               priority
-              className={`h-auto w-24 transition-[filter] duration-300 md:w-28 ${
+              className={`h-auto w-24 transition-[filter] duration-300 md:w-28 short:w-16 ${
                 overOpening ? 'brightness-0 invert' : ''
               }`}
             />
@@ -294,7 +285,7 @@ export function SiteHeader() {
                 <AppLink
                   key={item.href}
                   to={item.href}
-                  className={`font-sans text-body-sm transition-colors duration-150 ${
+                  className={`inline-flex min-h-11 items-center font-sans text-body-sm transition-colors duration-150 ${
                     overOpening
                       ? 'text-white/75 hover:text-white aria-[current=page]:text-white'
                       : 'text-ink-muted hover:text-ink aria-[current=page]:text-ink'
@@ -372,7 +363,7 @@ export function MobileBottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Mobile"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5">

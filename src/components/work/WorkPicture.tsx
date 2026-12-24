@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { workImageSrc, workImageSrcSet, type WorkImage } from '../../data/work'
 
 type Props = {
@@ -7,10 +8,11 @@ type Props = {
   /** Above-the-fold LCP image: eager + high fetch priority. */
   priority?: boolean
   className?: string
+  style?: CSSProperties
 }
 
 /** Responsive WebP portfolio image with intrinsic dimensions (no layout shift). */
-export function WorkPicture({ image, sizes, priority = false, className = '' }: Props) {
+export function WorkPicture({ image, sizes, priority = false, className = '', style }: Props) {
   return (
     <img
       src={workImageSrc(image)}
@@ -23,6 +25,7 @@ export function WorkPicture({ image, sizes, priority = false, className = '' }: 
       fetchPriority={priority ? 'high' : 'auto'}
       decoding={priority ? 'sync' : 'async'}
       className={className}
+      style={style}
     />
   )
 }

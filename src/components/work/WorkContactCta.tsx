@@ -7,7 +7,7 @@ type Props = { heading: string; text: string; headingId: string }
 /** Closing enquiry prompt; routes to the existing contact form on the homepage. */
 export function WorkContactCta({ heading, text, headingId }: Props) {
   return (
-    <div className="bg-bg-inverse px-s5 py-s9 text-bg md:px-s8 lg:grid lg:grid-cols-12 lg:gap-s8 lg:px-s9 lg:py-s10">
+    <div className="bg-bg-inverse px-s5 py-s8 text-bg md:px-s8 md:py-s9 lg:grid lg:grid-cols-12 lg:gap-s8 lg:px-s9 lg:py-s10">
       <div className="lg:col-span-7">
         <FolioLabel className="text-bg/55!">Start a conversation</FolioLabel>
         <h2
@@ -21,7 +21,7 @@ export function WorkContactCta({ heading, text, headingId }: Props) {
       <div className="mt-s7 flex flex-col items-start gap-s4 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:items-end lg:justify-end">
         <Link
           to="/#contact"
-          className="inline-flex min-h-12 items-center gap-s3 whitespace-nowrap bg-bg px-s6 font-sans text-body-sm font-medium text-ink transition-opacity duration-150 hover:opacity-90 focus-visible:outline-bg"
+          className="inline-flex min-h-12 items-center gap-s3 bg-bg px-s5 py-s2 sm:px-s6 sm:whitespace-nowrap font-sans text-body-sm font-medium text-ink transition-opacity duration-150 hover:opacity-90 focus-visible:outline-bg"
         >
           Enquire about your project
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.25">

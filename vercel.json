@@ -47,6 +47,16 @@
       "source": "/category/uncategorized",
       "destination": "/blog",
       "statusCode": 301
+    },
+    {
+      "source": "/author/twelvetreeselementsgmail-com",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog",
+      "statusCode": 301
     }
   ],
   "rewrites": [

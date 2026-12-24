@@ -44,7 +44,7 @@ export function TextLink({
       className={classes}
       onClick={() => {
         const id = hashIdFromTo(to)
-        if (!id || pathname !== '/') return
+        if (!id || pathname !== (to.split('#')[0] || '/')) return
         queueScrollToHash(id)
       }}
     >

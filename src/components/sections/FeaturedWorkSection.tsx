@@ -4,8 +4,7 @@ import { ScrubRevealImage } from '../common/ScrubRevealImage'
 import { TextLink } from '../common/TextLink'
 import { SectionShell } from '../layout/SectionShell'
 import { featuredWork, type HomeProjectTile } from '../../data/home'
-import { WORK_NAV } from '../../constants/site'
-import { workImageSrc, workImageSrcSet } from '../../data/work'
+import { workCategories, workImageSrc, workImageSrcSet, workPath } from '../../data/work'
 import { useReveal } from '../../hooks/useReveal'
 
 type TileProps = {
@@ -71,7 +70,7 @@ export function FeaturedWorkSection() {
               data-reveal-item
               className="mt-s4 max-w-[18ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
             >
-              Homes and commercial spaces we have designed.
+              Residential and commercial interiors from our portfolio.
             </h2>
           </div>
           <div className="mt-s5 lg:col-span-5 lg:mt-0">
@@ -79,7 +78,8 @@ export function FeaturedWorkSection() {
               data-reveal-item
               className="max-w-[46ch] font-sans text-body leading-relaxed text-ink-muted"
             >
-              Selected homes, restaurants, bars and salons from our portfolio.
+              Living rooms, kitchens and bedrooms from four homes, with a rooftop restaurant, a
+              resto-bar and a salon.
             </p>
             <div data-reveal-item className="mt-s3">
               <TextLink href="/work">View all work</TextLink>
@@ -157,9 +157,9 @@ export function FeaturedWorkSection() {
             <span className="font-sans text-caption tracking-[0.08em] text-ink-subtle uppercase">
               Explore the portfolio
             </span>
-            {WORK_NAV.map((item) => (
-              <TextLink key={item.href} href={item.href}>
-                {item.label}
+            {workCategories.map((category) => (
+              <TextLink key={category.slug} href={workPath(category)}>
+                {category.linkLabel}
               </TextLink>
             ))}
           </nav>

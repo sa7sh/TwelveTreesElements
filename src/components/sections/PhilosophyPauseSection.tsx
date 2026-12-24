@@ -1,9 +1,16 @@
+import { AppLink } from '../common/AppLink'
 import { FolioLabel } from '../common/FolioLabel'
 import { ScrubRevealImage } from '../common/ScrubRevealImage'
 import { SectionShell } from '../layout/SectionShell'
 import { aboutImage, studioValues } from '../../data/home'
 import { workImageSrc, workImageSrcSet } from '../../data/work'
+import { articlePath, articles } from '../../data/blog'
 import { useReveal } from '../../hooks/useReveal'
+
+const turnkeyArticle = articles.find((a) => a.slug.includes('turnkey'))
+
+const inlineLink =
+  'text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent'
 
 /** Studio introduction: who we are, how we think, what we value. */
 export function PhilosophyPauseSection() {
@@ -26,21 +33,32 @@ export function PhilosophyPauseSection() {
             data-reveal-item
             className="mt-s4 max-w-[18ch] font-display text-display-l font-medium leading-[1.12] tracking-[-0.015em] text-ink"
           >
-            Interiors shaped around the people who live and work in them.
+            An interior design studio for homes and workplaces.
           </h2>
           <p
             data-reveal-item
             className="mt-s5 max-w-[52ch] font-sans text-body leading-relaxed text-ink-muted"
           >
-            An interior design studio in Vashi, Navi Mumbai, designing homes,
-            offices and hospitality spaces from first layout to final fitting.
+            Twelve Trees Elements is based in Vashi, Navi Mumbai. We design luxury homes,
+            offices, restaurants and salons, from the first layout to the final fitting.
           </p>
           <p
             data-reveal-item
             className="mt-s4 max-w-[52ch] font-sans text-body leading-relaxed text-ink-muted"
           >
-            Every project starts with your brief, balancing how a space looks
-            with how it works.
+            Every project starts with your brief. Hand us the whole job as a{' '}
+            {turnkeyArticle ? (
+              <AppLink to={articlePath(turnkeyArticle)} className={inlineLink}>
+                turnkey interior project
+              </AppLink>
+            ) : (
+              'turnkey interior project'
+            )}
+            , or choose from{' '}
+            <AppLink to="/about#services" className={inlineLink}>
+              our interior design services
+            </AppLink>{' '}
+            for a single room, custom furniture or design advice alone.
           </p>
 
           <ul className="mt-s6 list-none border-t border-line p-0">

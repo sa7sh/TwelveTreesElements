@@ -34,7 +34,7 @@ export function AppLink({
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event)
     const id = hashIdFromTo(to)
-    if (!id || pathname !== '/') return
+    if (!id || pathname !== base) return
     queueScrollToHash(id)
   }
 

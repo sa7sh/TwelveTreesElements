@@ -4,7 +4,6 @@ import { HeroOpeningSection } from '../components/sections/HeroOpeningSection'
 import { JournalPreviewSection } from '../components/sections/JournalPreviewSection'
 import { PhilosophyPauseSection } from '../components/sections/PhilosophyPauseSection'
 import { ProcessNarrativeSection } from '../components/sections/ProcessNarrativeSection'
-import { ServicesEditorialSection } from '../components/sections/ServicesEditorialSection'
 import { WhyTwelveTreesSection } from '../components/sections/WhyTwelveTreesSection'
 import { useHashScroll } from '../hooks/useHashScroll'
 
@@ -15,7 +14,6 @@ export function HomePage() {
     <main id="main">
       <HeroOpeningSection />
       <PhilosophyPauseSection />
-      <ServicesEditorialSection />
       <FeaturedWorkSection />
       <ProcessNarrativeSection />
       <WhyTwelveTreesSection />

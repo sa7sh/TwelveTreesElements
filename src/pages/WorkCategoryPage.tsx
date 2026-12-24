@@ -1,22 +1,27 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { FolioLabel } from '../components/common/FolioLabel'
 import { TextLink } from '../components/common/TextLink'
 import { SectionShell } from '../components/layout/SectionShell'
+import { ProjectIndex } from '../components/work/ProjectIndex'
 import { PortfolioGallery } from '../components/work/PortfolioGallery'
 import { ProjectShowcase } from '../components/work/ProjectShowcase'
 import { RelatedWorkCategories } from '../components/work/RelatedWorkCategories'
+import { ProjectSections } from '../components/work/ProjectSections'
 import { WorkContactCta } from '../components/work/WorkContactCta'
 import { WorkPicture } from '../components/work/WorkPicture'
 import { articlePath, getArticle, type Article } from '../data/blog'
 import type { WorkCategory } from '../data/work'
+import { featuredProjects, type FeaturedProject } from '../data/work/featuredProjects'
 import { useReveal } from '../hooks/useReveal'
 
 type Props = { category: WorkCategory }
 
 /**
- * One template, three compositions: Residential (text | image), Commercial
- * (headline over a wide cinematic image) and Bespoke Furniture (image | text,
- * dark approach band). All copy is in src/data/work/categories.ts.
+ * One template, two compositions: Residential and Commercial (each project in
+ * its own section, introduced by one shared panel) and Bespoke Furniture
+ * (image | text, dark approach band). Copy is in src/data/work/categories.ts,
+ * the projects in src/data/work/projectStories.ts.
  */
 export function WorkCategoryPage({ category }: Props) {
   const id = category.slug
@@ -25,11 +30,18 @@ export function WorkCategoryPage({ category }: Props) {
   const journal = category.journal
     .map((slug) => getArticle(slug))
     .filter((a): a is Article => Boolean(a))
+  const projects = useMemo(() => featuredProjects(category), [category])
   const dark = id === 'bespoke-furniture'
 
   return (
     <main id="main">
-      <Hero category={category} />
+      <Hero category={category} projects={projects} />
+
+      {projects.length ? (
+        <div className="mt-s8 lg:mt-s9">
+          <ProjectSections key={id} projects={projects} />
+        </div>
+      ) : null}
 
       {/* Approach */}
       <section
@@ -73,28 +85,30 @@ export function WorkCategoryPage({ category }: Props) {
         </SectionShell>
       </section>
 
-      {/* Gallery */}
-      <SectionShell
-        width="wide"
-        className="mt-s9 lg:mt-s10"
-        ariaLabelledby={`${id}-gallery`}
-      >
-        <div className="mb-s6 flex flex-col gap-s3 md:flex-row md:items-end md:justify-between md:gap-s8">
-          <div>
-            <FolioLabel mark>Gallery</FolioLabel>
-            <h2
-              id={`${id}-gallery`}
-              className="mt-s4 font-display text-display-l leading-[1.1] font-medium tracking-[-0.015em] text-ink"
-            >
-              {category.gallery.heading}
-            </h2>
+      {/* Gallery (categories with project sections skip it) */}
+      {projects.length ? null : (
+        <SectionShell
+          width="wide"
+          className="mt-s9 lg:mt-s10"
+          ariaLabelledby={`${id}-gallery`}
+        >
+          <div className="mb-s6 flex flex-col gap-s3 md:flex-row md:items-end md:justify-between md:gap-s8">
+            <div>
+              <FolioLabel mark>Gallery</FolioLabel>
+              <h2
+                id={`${id}-gallery`}
+                className="mt-s4 font-display text-display-l leading-[1.1] font-medium tracking-[-0.015em] text-ink"
+              >
+                {category.gallery.heading}
+              </h2>
+            </div>
+            <p className="max-w-[44ch] font-sans text-body-sm leading-relaxed text-ink-muted">
+              {category.gallery.intro}
+            </p>
           </div>
-          <p className="max-w-[44ch] font-sans text-body-sm leading-relaxed text-ink-muted">
-            {category.gallery.intro}
-          </p>
-        </div>
-        <PortfolioGallery category={category} headingId={`${id}-gallery`} />
-      </SectionShell>
+          <PortfolioGallery category={category} headingId={`${id}-gallery`} />
+        </SectionShell>
+      )}
 
       {/* Considerations */}
       <SectionShell
@@ -141,7 +155,7 @@ export function WorkCategoryPage({ category }: Props) {
       </SectionShell>
 
       {/* Project showcase: one explorable gallery per project folder */}
-      {category.showcase ? (
+      {category.showcase && !projects.length ? (
         <SectionShell
           width="wide"
           className="mt-s9 lg:mt-s10"
@@ -183,7 +197,7 @@ export function WorkCategoryPage({ category }: Props) {
                 </li>
               ))}
             </ul>
-            <TextLink href="/#services" className="mt-s4">
+            <TextLink href="/about#services" className="mt-s4">
               See all Twelve Trees Elements services
             </TextLink>
           </div>
@@ -238,7 +252,7 @@ export function WorkCategoryPage({ category }: Props) {
   )
 }
 
-function Hero({ category }: Props) {
+function Hero({ category, projects }: Props & { projects: readonly FeaturedProject[] }) {
   const id = category.slug
   const heading = (
     <>
@@ -264,15 +278,15 @@ function Hero({ category }: Props) {
     </>
   )
 
-  if (id === 'commercial') {
+  if (projects.length) {
     return (
       <SectionShell width="wide" className="pt-s7 md:pt-s8" ariaLabelledby={`${id}-heading`}>
         <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-s8">
           <div className="lg:col-span-7">{heading}</div>
           <div className="mt-s6 lg:col-span-5 lg:mt-0">{copy}</div>
         </div>
-        <div className="mt-s7 aspect-[4/3] overflow-hidden bg-line/40 md:aspect-[16/9] lg:mt-s8 lg:aspect-[21/9]">
-          <WorkPicture image={category.hero} sizes="(min-width: 1440px) 1312px, 100vw" priority className="img-cover" />
+        <div className="mt-s7 lg:mt-s8">
+          <ProjectIndex key={id} projects={projects} />
         </div>
       </SectionShell>
     )

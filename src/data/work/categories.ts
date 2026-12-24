@@ -14,9 +14,9 @@ const residential: WorkCategoryContent = {
   slug: 'residential',
   title: 'Residential',
   eyebrow: 'Residential',
-  headline: 'Residential interiors shaped around the way you live',
+  headline: 'Residential interior design shaped around the way you live',
   intro:
-    'Luxury apartments, penthouses and villas across Mumbai and Navi Mumbai, designed as complete homes or one room at a time.',
+    'Luxury apartments, penthouses and villas across Mumbai and Navi Mumbai, designed as complete homes or one room at a time, including the kitchen.',
   summary: [
     'A home should feel unmistakably yours. We begin with how you live, what you collect and what you need from each room, and carry that brief from the first concept through to the finished, furnished space.',
   ],
@@ -48,7 +48,15 @@ const residential: WorkCategoryContent = {
       },
       {
         title: 'Joinery that belongs',
-        text: 'Wardrobes, kitchens, crockery units, pooja units and entrance cabinets designed with the room, so proportions, finishes and details stay consistent from wall to wall.',
+        text: 'Wardrobes, study desks and storage designed with the room, so proportions, finishes and details stay consistent from wall to wall.',
+      },
+      {
+        title: 'Modular kitchens',
+        text: 'We plan the kitchen around the sink, hob and fridge first, then storage. The portfolio above shows two approaches: an L-shaped kitchen in grey lacquer, and a narrow kitchen in white and sage with cabinets along both sides.',
+      },
+      {
+        title: 'Pooja, crockery and entrance units',
+        text: 'Pooja niches, crockery cabinets and shoe storage are part of the plan from the start, with their own lighting and finishes, so they never look like additions.',
       },
     ],
   },
@@ -61,7 +69,8 @@ const residential: WorkCategoryContent = {
       'Civil, electrical and plumbing coordination',
       'Custom furniture and joinery',
       'Interior consultancy for homeowners managing their own build',
-      'Single-room or partial renovations, such as a kitchen or bedroom',
+      'Modular kitchen design, as part of a home or on its own',
+      'Single-room or partial renovations',
     ],
   },
   gallery: {
@@ -150,7 +159,7 @@ const residential: WorkCategoryContent = {
     'timeless-residence-01':
       'Entrance foyer with a brass oil lamp, a textured relief wall and a view through to the living room',
     'timeless-residence-02':
-      'Galley kitchen with white cabinets, sage glass wall units and a green tile backsplash',
+      'Narrow kitchen with white cabinets, sage glass wall units and a green tile backsplash',
     'timeless-residence-03':
       'Kitchen with a tall glass-fronted unit, white base cabinets and a dark granite frame',
     'timeless-residence-04':
@@ -165,15 +174,15 @@ const residential: WorkCategoryContent = {
       'Study corner with a wall-hung desk, floating shelves and a black slatted shelf frame',
   },
   linkLabel: 'Residential interiors',
-  teaser: 'Apartments, penthouses and villas designed around the people who live in them.',
+  teaser: 'Apartments, penthouses and villas, with modular kitchens and storage designed to fit.',
   cta: {
     heading: 'Planning a new home or renovation?',
     text: 'Tell us about your home, whether it is a complete apartment or villa, or a single room you want to get right.',
   },
   seo: {
-    title: 'Residential Interior Design, Navi Mumbai | Twelve Trees Elements',
+    title: 'Home Interiors & Modular Kitchen Design in Navi Mumbai',
     description:
-      'Luxury residential interiors for apartments, penthouses and villas in Mumbai and Navi Mumbai: space planning, materials, custom joinery and turnkey execution.',
+      'See four homes by Twelve Trees Elements, with living rooms, bedrooms and modular kitchens. Residential interior design in Navi Mumbai and Mumbai.',
     ogAlt: 'Living room with a veined stone TV wall, walnut panelling and blue velvet lounge chairs',
     serviceType: 'Residential interior design',
   },
@@ -189,7 +198,7 @@ const commercial: WorkCategoryContent = {
   slug: 'commercial',
   title: 'Commercial',
   eyebrow: 'Commercial',
-  headline: 'Commercial spaces planned for the people who use them',
+  headline: 'Commercial interior design planned for the people who use it',
   intro:
     'Offices, corporate interiors and hospitality spaces in Mumbai and Navi Mumbai, designed to work hard every day and leave a lasting impression.',
   summary: [
@@ -242,7 +251,7 @@ const commercial: WorkCategoryContent = {
   heroImage: 'golden-hour-restaurant-and-bar-02',
   previewImages: [
     'art-of-pouring-resto-bar-01',
-    'site-2-04',
+    'salon-interior-04',
     'golden-hour-restaurant-and-bar-03',
   ],
   projects: {
@@ -251,13 +260,13 @@ const commercial: WorkCategoryContent = {
     'SITE 2': 'Salon interior',
   },
   alts: {
-    'site-2-01':
+    'salon-interior-01':
       'Salon styling area with blush chairs, round mirrors, timber slats and track lighting',
-    'site-2-02':
+    'salon-interior-02':
       'Salon interior with an arched blush seating pod, a navy upholstered planter seat and ring ceiling lights',
-    'site-2-03':
+    'salon-interior-03':
       'Salon entrance with a curved navy wall, white marble floor and a glazed display window',
-    'site-2-04':
+    'salon-interior-04':
       'Salon reception with a curved navy fluted wall, a white and brass desk and ring pendant lights',
     'golden-hour-restaurant-and-bar-01':
       'Rooftop restaurant and bar overlooking the sea, with a curved bar counter and a sculptural gold installation',
@@ -285,7 +294,7 @@ const commercial: WorkCategoryContent = {
   seo: {
     title: 'Commercial Interior Design, Navi Mumbai | Twelve Trees Elements',
     description:
-      'Commercial interior design for offices, restaurants, bars and salons in Mumbai and Navi Mumbai, planned for flow, durability and a consistent brand identity.',
+      'Commercial interior designers in Navi Mumbai for offices, restaurants, bars and salons. See a rooftop restaurant, a resto-bar and a salon in our portfolio.',
     ogAlt: 'Rooftop restaurant seating at dusk beside a monumental pharaoh sculpture',
     serviceType: 'Commercial interior design',
   },
@@ -302,7 +311,7 @@ const bespokeFurniture: WorkCategoryContent = {
   eyebrow: 'Bespoke Furniture',
   headline: 'Bespoke furniture, designed for the room it lives in',
   intro:
-    'Custom furniture designed and made to match your interior: bespoke in form, durable in use and finished to sit naturally in the space.',
+    'Custom furniture for homes and workplaces in Navi Mumbai and Mumbai, drawn to fit the room and finished to match your interior.',
   summary: [
     'Ready-made furniture is designed for any room. Ours is designed for one. Each piece is drawn in proportion to the space, the way it will be used and the materials around it, then made and installed by our team.',
   ],
@@ -383,11 +392,11 @@ const bespokeFurniture: WorkCategoryContent = {
     text: 'Tell us about the room and what the piece needs to do. We will help shape the design, materials and finish.',
   },
   seo: {
-    title: 'Bespoke Furniture Design, Navi Mumbai | Twelve Trees Elements',
+    title: 'Custom Furniture Design, Navi Mumbai | Twelve Trees Elements',
     description:
-      'Custom and bespoke furniture designed and made for your interior: sofas, consoles, tables, storage and carpentry for homes in Mumbai and Navi Mumbai.',
+      'Custom furniture drawn to fit your room and made to match it: sofas, consoles, tables, storage and carpentry for homes in Navi Mumbai and Mumbai.',
     ogAlt: 'Curved upholstered sofa and armchairs around round nesting coffee tables',
-    serviceType: 'Bespoke furniture design',
+    serviceType: 'Custom furniture design',
   },
   related: ['residential', 'commercial'],
   journal: [

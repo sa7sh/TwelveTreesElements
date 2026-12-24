@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router'
 import { useEffect } from 'react'
 import { FooterSection } from '../sections/FooterSection'
+import { FloatingActions } from './FloatingActions'
 import { MobileBottomNav, SiteHeader, SkipLink } from './SiteChrome'
 import { getLenis, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -47,6 +48,7 @@ export function AppLayout() {
       <SiteHeader />
       <Outlet />
       <FooterSection />
+      <FloatingActions />
       <MobileBottomNav />
     </>
   )

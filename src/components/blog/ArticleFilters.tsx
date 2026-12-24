@@ -79,7 +79,7 @@ export function ArticleFilters({
           placeholder="Search articles"
           autoComplete="off"
           enterKeyHint="search"
-          className="min-h-11 w-full border-0 border-b border-line-strong bg-transparent pr-s2 pl-s6 font-sans text-body-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="min-h-11 w-full border-0 border-b border-line-strong bg-transparent pr-s2 pl-s6 font-sans text-body text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         />
       </div>
     </div>

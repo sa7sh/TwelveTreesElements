@@ -5,6 +5,16 @@ import commercialImage from '../assets/photography/commercial.webp'
 import workSignature from '../assets/photography/work-signature.webp'
 import workCommercial from '../assets/photography/work-commercial.webp'
 import workResidential from '../assets/photography/work-residential.webp'
+import workSignatureSmall from '../assets/photography/work-signature-900.webp'
+import workCommercialSmall from '../assets/photography/work-commercial-900.webp'
+import workResidentialSmall from '../assets/photography/work-residential-900.webp'
+
+/** Work page photographs: 900px wide for phones, 1800px for larger screens. */
+export const projectSrcSet = {
+  a: `${workSignatureSmall} 900w, ${workSignature} 1800w`,
+  b: `${workCommercialSmall} 900w, ${workCommercial} 1800w`,
+  c: `${workResidentialSmall} 900w, ${workResidential} 1800w`,
+} as const
 
 export const projectImages = {
   projectA: workSignature,
@@ -30,10 +40,12 @@ type FeaturedProjectBase = {
   role: 'A' | 'B' | 'C'
   mood: ProjectMood
   title: string
-  location: string
   category: 'Residential' | 'Commercial'
   meta: string
   image: string
+  /** Intrinsic size of the photograph. */
+  width: number
+  height: number
   alt: string
 }
 
@@ -53,18 +65,23 @@ export type FeaturedProject =
   | SignatureFeaturedProject
   | SupportingFeaturedProject
 
+/**
+ * Titles describe what each photograph shows. The projects' real names and locations have
+ * not been supplied; add them here (`title`, `meta`) once the studio confirms them.
+ */
 export const featuredProjects = [
   {
     id: 'a',
     role: 'A',
     chapter: 'signature',
     mood: 'cinematic',
-    title: 'Sea-facing apartment',
-    location: 'Palm Beach Road',
+    title: 'Living room in cream and oak',
     category: 'Residential',
-    meta: 'Palm Beach Road · Residential',
+    meta: 'Residential · Fluted wall panelling, wall lights and an oak slatted screen',
     image: projectImages.projectA,
-    alt: 'Calm living room with cream seating, fluted wall sconces, and a vertical wood slat screen',
+    width: 1800,
+    height: 1013,
+    alt: 'Living room with cream seating, white fluted wall panelling, brass wall lights and an oak slatted screen',
     homepageImages: {
       opening: {
         src: projectImages.projectAOpening,
@@ -81,24 +98,26 @@ export const featuredProjects = [
     role: 'B',
     chapter: 'commercial',
     mood: 'architectural',
-    title: 'Workspace, BKC',
-    location: 'Bandra Kurla Complex',
+    title: 'Office with a terracotta reception',
     category: 'Commercial',
-    meta: 'Bandra Kurla Complex · Commercial',
+    meta: 'Commercial · Curved reception desk, textured glass partition and hanging planters',
     image: projectImages.projectB,
-    alt: 'Boutique commercial suite with terracotta reception desk, frosted glass partitions, and polished floors',
+    width: 1800,
+    height: 1350,
+    alt: 'Office reception with a curved terracotta desk, textured glass partition, green sofa and hanging planters',
   },
   {
     id: 'c',
     role: 'C',
     chapter: 'residential',
     mood: 'quiet',
-    title: 'Courtyard home',
-    location: 'Navi Mumbai',
+    title: 'Bedroom with a city view',
     category: 'Residential',
-    meta: 'Navi Mumbai · Residential',
+    meta: 'Residential · Textured wall, timber panelling and full-width windows',
     image: projectImages.projectC,
-    alt: 'Quiet residential bedroom with textured feature wall, wood paneling, and a city outlook beyond sheer curtains',
+    width: 1800,
+    height: 1013,
+    alt: 'Bedroom with a textured wall, brass wall art, timber panelling and a city view through sheer curtains',
   },
 ] as const satisfies readonly FeaturedProject[]
 

@@ -25,6 +25,8 @@ export function scrollToHashId(id: string) {
   const offset = headerOffset()
 
   if (lenis) {
+    // The page may have just changed: measure it, or the scroll stops at the old page's end.
+    lenis.resize()
     lenis.scrollTo(el, {
       offset,
       duration: reduced ? 0 : motion.duration.narrative,

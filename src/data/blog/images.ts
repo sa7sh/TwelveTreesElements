@@ -26,7 +26,7 @@ export const blogImages = {
     width: 800,
     height: 533,
     og: true,
-    alt: 'Villa dining area framed by a carved jaali arch, with a timber table, botanical wall panels and warm cove lighting',
+    alt: 'Dining area framed by a carved jaali arch, with a timber table, botanical wall panels and warm cove lighting',
   },
   villaDining: {
     name: 'villa-dining-area',

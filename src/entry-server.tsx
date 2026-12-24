@@ -4,11 +4,14 @@ import { StaticRouter } from 'react-router'
 import { AppRoutes } from './routes'
 
 export {
+  absoluteUrl,
   getRouteSeo,
   indexableRoutes,
   renderHeadTags,
   renderRobots,
   renderSitemap,
+  sitemapEntries,
+  unlistedRoutes,
   SITE_URL,
   ALLOW_INDEXING,
 } from './lib/seo'

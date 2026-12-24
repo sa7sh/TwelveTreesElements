@@ -8,6 +8,8 @@ import {
   wordCount,
   type Article,
 } from '../data/blog'
+import { ABOUT_PATH } from '../data/about'
+import { ESTIMATE_PATH, ESTIMATE_PRICES_CONFIRMED } from '../data/estimate'
 import { imageSrc, ogImagePath } from '../data/blog/images'
 import {
   WORK_PATH,
@@ -17,6 +19,7 @@ import {
   workOgImagePath,
   workPath,
   type WorkCategory,
+  type WorkCategorySlug,
 } from '../data/work'
 
 /**
@@ -74,6 +77,15 @@ const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 const BLOG_ID = `${SITE_URL}${BLOG_PATH}#blog`
 
+/** Same wording as SITE.address, shown on the contact section and in the footer. */
+const POSTAL_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe, Vashi',
+  addressLocality: 'Navi Mumbai',
+  addressRegion: 'Maharashtra',
+  addressCountry: 'IN',
+} as const
+
 function organizationNode(): JsonLd {
   return {
     '@type': 'Organization',
@@ -83,14 +95,8 @@ function organizationNode(): JsonLd {
     url: `${SITE_URL}/`,
     logo: { '@type': 'ImageObject', url: absoluteUrl(LOGO_PATH), width: 1600, height: 1062 },
     email: SITE.email,
-    telephone: `+91-${SITE.phone}`,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe',
-      addressLocality: 'Vashi, Navi Mumbai',
-      addressRegion: 'Maharashtra',
-      addressCountry: 'IN',
-    },
+    telephone: SITE.phone,
+    address: POSTAL_ADDRESS,
     sameAs: [SOCIAL.instagram, SOCIAL.facebook],
   }
 }
@@ -154,13 +160,14 @@ function blogPostingNode(article: Article): JsonLd {
 
 const BUSINESS_ID = `${SITE_URL}/#business`
 
-/** Services as published by the studio (used for the homepage OfferCatalog). */
-const HOME_SERVICES = [
+/** Services as published by the studio (OfferCatalog on the homepage and About). */
+const SERVICES = [
   'Residential interior design',
   'Commercial interior design',
   'Turnkey interior design and execution',
   'Interior consultancy',
   'Custom furniture design and execution',
+  'Modular kitchen design',
   'Complete and partial interior projects',
 ] as const
 
@@ -178,15 +185,9 @@ function businessNode(): JsonLd {
     url: `${SITE_URL}/`,
     image: absoluteUrl(DEFAULT_OG.path),
     logo: absoluteUrl(LOGO_PATH),
-    telephone: `+91-${SITE.phone}`,
+    telephone: SITE.phone,
     email: SITE.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'M13, 1st floor, APMC Market 2, Phase 2, Sector 19, Turbhe',
-      addressLocality: 'Vashi, Navi Mumbai',
-      addressRegion: 'Maharashtra',
-      addressCountry: 'IN',
-    },
+    address: POSTAL_ADDRESS,
     areaServed: [
       { '@type': 'City', name: 'Mumbai' },
       { '@type': 'City', name: 'Navi Mumbai' },
@@ -196,7 +197,7 @@ function businessNode(): JsonLd {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Interior design services',
-      itemListElement: HOME_SERVICES.map((name) => ({
+      itemListElement: SERVICES.map((name) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name, provider: { '@id': BUSINESS_ID } },
       })),
@@ -204,9 +205,9 @@ function businessNode(): JsonLd {
   }
 }
 
-const HOME_TITLE = `Interior Designers in Mumbai & Navi Mumbai | ${SITE_NAME}`
+const HOME_TITLE = `Luxury Interior Designer in Navi Mumbai | ${SITE_NAME}`
 const HOME_DESCRIPTION =
-  'Twelve Trees Elements designs residential and commercial interiors in Mumbai and Navi Mumbai, offering turnkey execution, consultancy and custom furniture.'
+  'Luxury interior design studio in Vashi, Navi Mumbai. Homes and commercial spaces, from first concept to turnkey execution. View our work and get in touch.'
 
 const HOME_SEO: SeoData = {
   title: HOME_TITLE,
@@ -232,16 +233,80 @@ const HOME_SEO: SeoData = {
   }),
 }
 
-const WORK_SEO: SeoData = {
-  title: `Selected Interiors | ${SITE_NAME}`,
+const ABOUT_TITLE = `Interior Designers in Vashi, Navi Mumbai | ${SITE_NAME}`
+const ABOUT_DESCRIPTION =
+  'Meet Twelve Trees Elements, interior designers in Vashi. See our services: turnkey interiors, consultancy, custom furniture, modular kitchens and offices.'
+
+const ABOUT_SEO: SeoData = {
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  canonicalPath: ABOUT_PATH,
+  type: 'website',
+  image: DEFAULT_OG,
+  jsonLd: graph(
+    organizationNode(),
+    websiteNode(),
+    businessNode(),
+    {
+      '@type': 'AboutPage',
+      '@id': `${SITE_URL}${ABOUT_PATH}#webpage`,
+      url: absoluteUrl(ABOUT_PATH),
+      name: ABOUT_TITLE,
+      description: ABOUT_DESCRIPTION,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': BUSINESS_ID },
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'About', path: ABOUT_PATH },
+    ]),
+  ),
+}
+
+const ESTIMATE_SEO: SeoData = {
+  title: '3 BHK Interior Design Cost Calculator, Navi Mumbai',
   description:
-    'Selected residential and commercial interiors by Twelve Trees Elements in Mumbai and Navi Mumbai, rooms composed with quiet precision.',
+    'Answer six quick questions for an indicative interior design cost range for your 2 BHK, 3 BHK, villa, office or commercial space in Navi Mumbai.',
+  canonicalPath: ESTIMATE_PATH,
+  noindex: !ESTIMATE_PRICES_CONFIRMED,
+  type: 'website',
+  image: DEFAULT_OG,
+  jsonLd: graph(
+    organizationNode(),
+    websiteNode(),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Estimate calculator', path: ESTIMATE_PATH },
+    ]),
+  ),
+}
+
+const WORK_SEO: SeoData = {
+  title: `Interior Design Portfolio | ${SITE_NAME}`,
+  description:
+    'Browse residential and commercial interior design projects by Twelve Trees Elements, a Navi Mumbai studio: homes, restaurants, salons and custom furniture.',
   canonicalPath: '/work',
   type: 'website',
   image: DEFAULT_OG,
   jsonLd: graph(
     organizationNode(),
     websiteNode(),
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}${WORK_PATH}#webpage`,
+      url: absoluteUrl(WORK_PATH),
+      name: 'Interior design portfolio',
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORG_ID },
+      hasPart: workCategories.map((c) => ({
+        '@type': 'CollectionPage',
+        '@id': `${absoluteUrl(workPath(c))}#webpage`,
+        url: absoluteUrl(workPath(c)),
+        name: c.title,
+      })),
+    },
     breadcrumbNode([
       { name: 'Home', path: '/' },
       { name: 'Work', path: '/work' },
@@ -258,6 +323,8 @@ function workCategorySeo(category: WorkCategory): SeoData {
   const path = workPath(category)
   const url = absoluteUrl(path)
   const og = workOgImagePath(category)
+  // Every photograph on the page: all projects for Residential, else the gallery.
+  const pageImages = categoryImages(category)
   return {
     title: category.seo.title,
     description: category.seo.description,
@@ -299,10 +366,10 @@ function workCategorySeo(category: WorkCategory): SeoData {
         '@id': `${url}#gallery`,
         name: `${category.title} portfolio`,
         url,
-        numberOfItems: category.images.length,
-        associatedMedia: category.images.map((img) => ({
+        numberOfItems: pageImages.length,
+        associatedMedia: pageImages.map((img) => ({
           '@type': 'ImageObject',
-          ...(img === category.hero ? { '@id': `${url}#hero` } : {}),
+          ...(img.slug === category.hero.slug ? { '@id': `${url}#hero` } : {}),
           contentUrl: absoluteUrl(workImageSrc(img)),
           width: img.width,
           height: img.height,
@@ -323,7 +390,7 @@ function workCategorySeo(category: WorkCategory): SeoData {
 
 function blogSeo(): SeoData {
   return {
-    title: `Interior Design Journal | ${SITE_NAME}`,
+    title: `Interior Design Ideas & Advice | ${SITE_NAME}`,
     description: BLOG_DESCRIPTION,
     canonicalPath: BLOG_PATH,
     type: 'website',
@@ -411,6 +478,8 @@ export function normalizePath(pathname: string) {
 export function getRouteSeo(pathname: string): SeoData {
   const path = normalizePath(pathname)
   if (path === '/') return HOME_SEO
+  if (path === ABOUT_PATH) return ABOUT_SEO
+  if (path === ESTIMATE_PATH) return ESTIMATE_SEO
   if (path === WORK_PATH) return WORK_SEO
   if (path.startsWith(`${WORK_PATH}/`)) {
     const category = getWorkCategory(path.slice(WORK_PATH.length + 1))
@@ -535,29 +604,106 @@ export function applySeo(seo: SeoData) {
 /* Crawl files                                                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * When the visible content of each page last changed in a way readers would
+ * notice. Update the date with the page: search engines stop trusting lastmod
+ * when it moves without a real change. Blog dates come from the articles.
+ */
+const PAGE_UPDATED = {
+  home: '2026-12-25',
+  about: '2026-12-25',
+  estimate: '2026-12-25',
+  work: '2026-12-25',
+} as const
+
+const WORK_UPDATED: Record<WorkCategorySlug, string> = {
+  residential: '2026-12-25',
+  commercial: '2026-12-25',
+  'bespoke-furniture': '2026-12-25',
+}
+
+function latestDate(...dates: string[]) {
+  return dates.reduce((max, d) => (Date.parse(d) > Date.parse(max) ? d : max))
+}
+
 /** Canonical, indexable routes for the sitemap and prerenderer. */
-export function indexableRoutes(): { path: string; lastmod?: string }[] {
-  const latest = articles.reduce(
-    (max, a) => (Date.parse(a.updatedAt) > Date.parse(max) ? a.updatedAt : max),
-    articles[0]?.updatedAt ?? '',
-  )
+export function indexableRoutes(): { path: string; lastmod: string }[] {
+  const articleDates = articles.map((a) => a.updatedAt)
   return [
-    { path: '/' },
-    { path: WORK_PATH },
-    ...workCategories.map((c) => ({ path: workPath(c) })),
-    { path: BLOG_PATH, lastmod: latest || undefined },
+    // The homepage previews the Journal, so a new article changes it too.
+    { path: '/', lastmod: latestDate(PAGE_UPDATED.home, ...articleDates) },
+    { path: ABOUT_PATH, lastmod: PAGE_UPDATED.about },
+    { path: WORK_PATH, lastmod: PAGE_UPDATED.work },
+    ...workCategories.map((c) => ({ path: workPath(c), lastmod: WORK_UPDATED[c.slug] })),
+    ...(ESTIMATE_PRICES_CONFIRMED ? [{ path: ESTIMATE_PATH, lastmod: PAGE_UPDATED.estimate }] : []),
+    { path: BLOG_PATH, lastmod: latestDate(...articleDates) },
     ...articles.map((a) => ({ path: articlePath(a), lastmod: a.updatedAt })),
   ]
 }
 
-export function renderSitemap() {
-  const urls = indexableRoutes()
-    .map((r) => {
-      const lastmod = r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ''
-      return `  <url>\n    <loc>${escapeHtml(absoluteUrl(r.path))}</loc>${lastmod}\n  </url>`
-    })
-    .join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+/** Pages that work and are prerendered, but are kept out of search and the sitemap. */
+export function unlistedRoutes(): string[] {
+  return ESTIMATE_PRICES_CONFIRMED ? [] : [ESTIMATE_PATH]
+}
+
+/** Every photograph shown on a work category page. */
+function categoryImages(category: WorkCategory) {
+  return category.showcase?.projects.flatMap((p) => p.images) ?? category.images
+}
+
+/**
+ * Photographs to list for a page, as site paths. Articles and work categories
+ * list their own images (not the thumbnails linking elsewhere); other pages
+ * list the photographs found in their prerendered `<main>`.
+ */
+function sitemapImages(path: string, html: string): string[] {
+  const article = articles.find((a) => articlePath(a) === path)
+  const category = workCategories.find((c) => workPath(c) === path)
+  let images: string[]
+  if (article) {
+    images = [
+      imageSrc(article.coverImage),
+      ...article.content.flatMap((b) => (b.type === 'image' ? [imageSrc(b.image)] : [])),
+    ]
+  } else if (category) {
+    images = categoryImages(category).map((img) => workImageSrc(img))
+  } else {
+    const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? ''
+    images = [...main.matchAll(/<img [^>]*?\bsrc="(\/images\/[^"]+)"/g)].map((m) => m[1])
+  }
+  return [...new Set(images)]
+}
+
+export type SitemapEntry = { path: string; lastmod: string; images: string[] }
+
+/** Sitemap entries for the prerendered pages (`html` by route path). */
+export function sitemapEntries(html: ReadonlyMap<string, string>): SitemapEntry[] {
+  return indexableRoutes().map((r) => ({ ...r, images: sitemapImages(r.path, html.get(r.path) ?? '') }))
+}
+
+/**
+ * XML sitemap with the image extension. `priority` and `changefreq` are left
+ * out on purpose: Google ignores both.
+ */
+export function renderSitemap(entries: readonly SitemapEntry[]) {
+  const urls = entries.map((e) =>
+    [
+      '  <url>',
+      `    <loc>${escapeHtml(absoluteUrl(e.path))}</loc>`,
+      `    <lastmod>${e.lastmod}</lastmod>`,
+      ...e.images.map(
+        (src) => `    <image:image><image:loc>${escapeHtml(absoluteUrl(src))}</image:loc></image:image>`,
+      ),
+      '  </url>',
+    ].join('\n'),
+  )
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n')
 }
 
 export function renderRobots() {

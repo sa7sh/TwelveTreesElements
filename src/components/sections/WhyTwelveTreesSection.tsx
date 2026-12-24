@@ -22,7 +22,7 @@ export function WhyTwelveTreesSection() {
               <h2
                 id="why-twelve-trees-heading"
                 data-reveal-item
-                className="mt-s4 max-w-[18ch] font-display text-display-l font-medium leading-[1.1] tracking-[-0.015em] text-bg lg:text-display-xl"
+                className="mt-s4 max-w-[18ch] text-balance font-display text-display-l font-medium leading-[1.1] tracking-[-0.015em] text-bg lg:text-display-xl"
               >
                 The principles behind every project we take on.
               </h2>

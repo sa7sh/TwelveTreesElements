@@ -3,13 +3,13 @@ import { useLocation } from 'react-router'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 import { queueScrollToHash } from '../lib/scrollToHash'
 
-/** Scroll to `#hash` when on Home after navigation (including from /work). */
+/** Scroll to `#hash` after navigation, including from another page. */
 export function useHashScroll() {
   const { pathname, hash } = useLocation()
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    if (pathname !== '/' || !hash) return
+    if (!hash) return
     const id = decodeURIComponent(hash.replace(/^#/, ''))
     if (!id) return
     return queueScrollToHash(id)

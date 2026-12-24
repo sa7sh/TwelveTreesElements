@@ -84,7 +84,13 @@ OUT_ROOT = os.path.join('public', 'images', 'work')
 MANIFEST = os.path.join('src', 'data', 'work', 'manifest.generated.json')
 
 
+# Folders without a project name get a descriptive file name instead.
+FOLDER_SLUGS = {'SITE 2': 'salon-interior'}
+
+
 def slugify(name):
+    if name.strip() in FOLDER_SLUGS:
+        return FOLDER_SLUGS[name.strip()]
     name = re.sub(r'^\s*THE\s+', '', name, flags=re.I)
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 

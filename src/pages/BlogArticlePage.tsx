@@ -65,7 +65,7 @@ function ProjectCta() {
           Start a conversation <span aria-hidden="true">→</span>
         </Link>
         <div className="flex flex-wrap gap-x-s5">
-          <TextLink href="/#services">Explore our services</TextLink>
+          <TextLink href="/about#services">Explore our services</TextLink>
           <TextLink href="/work">See selected work</TextLink>
         </div>
       </div>

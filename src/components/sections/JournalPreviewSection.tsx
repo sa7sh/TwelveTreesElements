@@ -33,7 +33,7 @@ export function JournalPreviewSection() {
               data-reveal-item
               className="mt-s4 max-w-[22ch] font-display text-display-m font-medium leading-[1.15] tracking-[-0.015em] text-ink lg:text-display-l"
             >
-              Ideas and advice for planning your interior.
+              Interior design ideas and advice for your home.
             </h2>
           </div>
           <div data-reveal-item className="shrink-0">
